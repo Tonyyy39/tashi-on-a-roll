@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tashi on a roll</title>
-<meta name="description" content="Tashi on a roll: two friends who cook together. Fresh pasta, baked goodies and breads, many of them vegan, with our recipes, photos and clips from our kitchen.">
+<meta name="description" content="Tashi on a roll: two friends who cook together. Fresh pasta, baked goodies and breads, with photos and clips from our kitchen.">
 <meta name="theme-color" content="#06261e">
 <meta property="og:title" content="Tashi on a roll">
-<meta property="og:description" content="Fresh pasta, baked goodies and breads from two friends' kitchen, with our recipes and vegan versions.">
+<meta property="og:description" content="Fresh pasta, baked goodies and breads from two friends' kitchen.">
 <link rel="icon" href="brand/logo.svg" type="image/svg+xml">
-<meta name="claude:search" content="Tashi on a roll, a showcase site for two friends who cook together: fresh pasta, baked goodies and breads, many with vegan versions. A dark green, realistic deep-sea theme runs down the whole page with giant kelp, rocks, anemones, sea fans, jellyfish, a sea turtle, a manta ray, marine snow and a school of fish that scatters from the cursor, plus a depth gauge as you dive down the page. Real kitchen photos and clips, eleven recipes with servings scaling, vegan swaps, ingredient checklists and step tracking, a whipped cheese topping game, a pearl hunt, a dough game and a quiz.">
+<meta name="claude:search" content="Tashi on a roll, a showcase site for two friends who cook together: fresh pasta, baked goodies and breads. A dark green, realistic deep-sea theme runs down the whole page with giant kelp, rocks, anemones, sea fans, jellyfish, a sea turtle, a manta ray, marine snow and a school of fish that scatters from the cursor, plus a depth gauge as you dive down the page. Real kitchen photos and clips, a menu of eleven dishes we make, a whipped cheese topping game, a pearl hunt, a dough game and a quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -169,72 +169,18 @@ dialog::backdrop{background:rgba(1,10,7,.84)}
 .dnav button{background:rgba(255,255,255,.07);min-width:48px;padding:0 16px}
 .dnav .close{background:var(--text);color:#06221a}
 
-/* recipes */
+/* menu */
 .rtools{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-bottom:26px}
-.search{position:relative;flex:1 1 260px;max-width:380px}
-.search input{width:100%;min-height:48px;border-radius:999px;border:0;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);color:var(--text);font:400 16px Inter,system-ui,sans-serif;padding:0 18px 0 44px}
-.search input::placeholder{color:var(--faint)}
-.search input:focus{outline:2px solid var(--gold2);outline-offset:2px}
-.search svg{position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--faint)}
 #rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr));gap:18px}
-.rcard{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;min-height:0;padding:0;border-radius:20px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow),inset 0 0 0 1px var(--line);text-align:left;font:inherit;color:inherit}
-.rcard:hover{transform:translateY(-4px);box-shadow:0 26px 50px -20px rgba(0,0,0,.85),inset 0 0 0 1px var(--line2)}
+.rcard{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow),inset 0 0 0 1px var(--line);scroll-margin:120px}
+.rcard.flash{outline:2px solid var(--gold2);outline-offset:3px}
 .rtop{position:relative;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 100% at 25% 0%,#1a4d40,#0a261f 70%)}
-.rtop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.rcard:hover .rtop img{transform:scale(1.05)}
+.rtop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rtop>svg{width:34%;height:auto;color:var(--gold);opacity:.9}
 .rnum{position:absolute;top:12px;left:14px;font:600 15px Fraunces,Georgia,serif;color:var(--gold2);background:rgba(2,14,10,.55);border-radius:999px;padding:3px 10px}
-.rbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.rbody{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .rcard h3{margin:0;font-size:22px}
 .rcard p{margin:0;font-size:15px;color:var(--muted);line-height:1.5}
-.rmeta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--faint);margin-top:auto;padding-top:10px}
-.vt{display:inline-flex;align-items:center;gap:5px;color:var(--vegan)}
-#rempty{color:var(--muted)}
-.note{font-size:14px;color:var(--faint);margin-top:22px}
-#rv{width:min(1080px,calc(100% - 20px))}
-.rv-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch}
-.rv-pic{position:relative;min-height:260px;background:radial-gradient(120% 100% at 25% 0%,#1a4d40,#0a261f 70%);display:grid;place-items:center;overflow:hidden}
-.rv-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.rv-pic>svg{width:30%;color:var(--gold)}
-.rv-intro{padding:clamp(20px,3vw,34px)}
-.rv-intro h2{font-size:clamp(30px,3.4vw,42px)}
-.rv-intro p{color:var(--muted)}
-.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 0 18px;padding:0;list-style:none;font-size:14px;color:var(--muted)}
-.facts b{display:block;font:600 18px Fraunces,Georgia,serif;color:var(--text)}
-.ctrls{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
-.seg{display:inline-flex;gap:3px;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line)}
-.seg button{min-height:40px;padding:0 16px;font-size:15px;color:var(--muted);font-weight:500}
-.seg button:hover{transform:none;color:var(--text)}
-.seg button[aria-pressed=true]{background:var(--text);color:#06221a;font-weight:600}
-.seg button.vg[aria-pressed=true]{background:var(--vegan)}
-.stepper{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line)}
-.stepper button{min-height:40px;width:40px;padding:0;font-size:20px;background:rgba(255,255,255,.07)}
-.stepper button:disabled{opacity:.35;cursor:default;transform:none}
-.stepper output{min-width:110px;text-align:center;font-weight:600;font-size:15px}
-.vnote{display:flex;gap:8px;align-items:flex-start;margin:16px 0 0;padding:12px 14px;border-radius:14px;background:rgba(159,214,168,.1);color:#cfe9d3;font-size:15px}
-.vnote[hidden]{display:none}
-.rv-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(20px,3vw,40px);padding:clamp(20px,3vw,34px);border-top:1px solid var(--line)}
-.rv-body h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:22px}
-.rv-body h3 small{font:500 14px Inter,system-ui,sans-serif;color:var(--faint)}
-.ings{list-style:none;margin:0;padding:0}
-.ings label{display:flex;gap:12px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer;line-height:1.45}
-.ings input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border-radius:7px;box-shadow:inset 0 0 0 1.5px var(--line2);flex:none;display:grid;place-items:center;cursor:pointer}
-.ings input:checked{background:var(--teal);box-shadow:none}
-.ings input:checked::after{content:"";width:10px;height:5px;border:2px solid #06221a;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
-.ings input:checked+span{opacity:.45;text-decoration:line-through}
-.qty{font-weight:600;color:var(--gold2)}
-.sw{display:inline-flex;align-items:center;gap:4px;margin-left:6px;font-size:13px;color:var(--vegan);white-space:nowrap}
-.steps-list{list-style:none;margin:0;padding:0;counter-reset:st;display:grid;gap:6px}
-.steps-list button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start;justify-content:stretch;width:100%;min-height:0;padding:12px;border-radius:14px;text-align:left;font:400 16px/1.6 Inter,system-ui,sans-serif;color:var(--text)}
-.steps-list button:hover{transform:none;background:rgba(255,255,255,.04)}
-.steps-list button::before{counter-increment:st;content:counter(st);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--line2);font:600 15px Fraunces,Georgia,serif;color:var(--gold2)}
-.steps-list li.done button{color:var(--faint)}
-.steps-list li.done button::before{background:var(--teal);color:#06221a;box-shadow:none}
-.steps-list li.next button{background:rgba(227,187,106,.08);box-shadow:inset 0 0 0 1px rgba(227,187,106,.35)}
-.tip{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.05);color:var(--muted);font-size:15px}
-.tip b{color:var(--text)}
-.rv-foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:16px clamp(20px,3vw,34px) 22px;border-top:1px solid var(--line);font-size:14px;color:var(--faint)}
-@media(max-width:760px){.rv-top,.rv-body{grid-template-columns:minmax(0,1fr)}.rv-pic{min-height:200px;aspect-ratio:16/10}}
 
 /* story + play */
 .story-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:center;margin-bottom:clamp(28px,4vw,52px)}
@@ -466,7 +412,7 @@ footer p{color:var(--muted)}
    <img src="brand/logo.svg" width="38" height="38" alt="">
    <span>Tashi <em>on a roll</em></span></a>
   <div class="links">
-   <a href="#kitchen">Our kitchen</a><a href="#recipes">Recipes</a><a href="#builder">Make your own</a><a href="#story">Our story</a><a href="#play">Play</a>
+   <a href="#kitchen">Our kitchen</a><a href="#recipes">Menu</a><a href="#builder">Make your own</a><a href="#story">Our story</a><a href="#play">Play</a>
   </div>
   <button id="pchip" aria-label="Pearls found, tap for a hint"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="url(#pg)"/><ellipse cx="15" cy="14" rx="5" ry="3.4" fill="#fff" opacity=".9"/></svg><span id="pcount" aria-live="polite">0/5</span></button>
  </div>
@@ -501,14 +447,14 @@ footer p{color:var(--muted)}
    <img class="hero-logo" src="brand/logo.svg" width="96" height="96" alt="Tashi on a roll logo">
    <ul class="tags"><li>Fresh pasta</li><li>Baked goodies</li><li>Breads</li></ul>
    <h1>Tashi <em>on a roll</em></h1>
-   <p class="lead">Two friends making fresh pasta, baked goodies and breads together, many of them vegan too.</p>
+   <p class="lead">Two friends making fresh pasta, baked goodies and breads together.</p>
    <div class="cta">
-    <a class="btn go" href="#recipes">Browse our recipes</a>
+    <a class="btn go" href="#recipes">See our menu</a>
     <a class="btn ghost" href="#kitchen">See our kitchen</a>
    </div>
    <ul class="stats">
     <li><b id="sPhotos">11</b>photos and clips from our kitchen</li>
-    <li><b id="sRec">11</b>recipes, each with a vegan version</li>
+    <li><b id="sRec">11</b>dishes on our menu</li>
     <li><b>5</b>pearls hidden down the page</li>
    </ul>
    <p class="hint">Tap the water for bubbles, and try the oyster on the rocks.</p>
@@ -537,19 +483,16 @@ footer p{color:var(--muted)}
  <svg class="critter jelly j2" style="right:20%;top:6%;width:clamp(44px,4.6vw,70px)" viewBox="0 0 120 230" aria-hidden="true"></svg>
  <div class="wrap">
   <div class="head rise">
-   <div><span class="depth" data-depth></span><h2>Recipes we make</h2><p class="lead">Eleven things we cook again and again.</p></div>
+   <div><span class="depth" data-depth></span><h2>Our menu</h2><p class="lead">Eleven things we cook again and again.</p></div>
   </div>
   <div class="rtools rise">
-   <div class="tabs" id="rTabs" role="group" aria-label="Filter recipes">
+   <div class="tabs" id="rTabs" role="group" aria-label="Filter dishes">
     <button data-c="all" aria-pressed="true">All</button>
     <button data-c="Sweet" aria-pressed="false">Sweet</button>
     <button data-c="Savoury" aria-pressed="false">Savoury</button>
    </div>
-   <label class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="rq" type="search" placeholder="Search a dish or an ingredient" aria-label="Search recipes"></label>
   </div>
   <div id="rgrid" class="rise"></div>
-  <p id="rempty" hidden>Nothing matches that yet. Try another ingredient.</p>
-  <p class="note">These are first drafts of our recipes. We're still checking the amounts against how we really make them.</p>
  </div>
  <button class="pearl" data-pearl="3" aria-label="A pearl" style="right:2.5%;top:46%"></button>
 </section>
@@ -716,14 +659,14 @@ footer p{color:var(--muted)}
    <span class="depth" data-depth></span>
    <h2>Two friends, one very floury kitchen</h2>
    <p class="lead">Tashi on a roll is where we show off what we make together. One of us rolls the dough, the other tastes the sauce, and somehow there is always flour on the ceiling.</p>
-   <p class="lead">We love the classics, and we love making them vegan too, so most things here come both ways.</p>
+   <p class="lead">We love the classics, and we love making them our own.</p>
   </div>
   <figure class="friends rise"><img src="art/two-friends.png" width="1200" height="651" alt="A drawing of the two of us in chef hats, decorating a strawberry cake together" loading="lazy"></figure>
  </div>
   <ol class="steps rise">
    <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38V12a4 4 0 0 1 4-4h20v30H14a4 4 0 0 0-4 4"/><path d="M10 42a4 4 0 0 1 4-4h20v4Z"/><path d="M18 16h10M18 22h8"/></svg><b>We dream it up</b><span>A craving, a memory, a strange idea at midnight.</span></li>
-   <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h18c0 7-4 12-9 12s-9-5-9-12Z"/><path d="M26 22h18c0 7-4 12-9 12s-9-5-9-12Z"/><path d="M35 18c0-4 3-7 7-7 0 4-3 7-7 7Z"/><path d="M8 40h32"/></svg><b>We make it two ways</b><span>The classic first, then a vegan version we love just as much.</span></li>
-   <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="13" width="38" height="27" rx="5"/><path d="M17 13l3-5h8l3 5"/><circle cx="24" cy="26" r="7"/></svg><b>We share it here</b><span>Photos, clips and recipes, for anyone who loves to cook.</span></li>
+   <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h18c0 7-4 12-9 12s-9-5-9-12Z"/><path d="M26 22h18c0 7-4 12-9 12s-9-5-9-12Z"/><path d="M35 18c0-4 3-7 7-7 0 4-3 7-7 7Z"/><path d="M8 40h32"/></svg><b>We make it, then make it again</b><span>Tweaking and tasting until it is just right.</span></li>
+   <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="13" width="38" height="27" rx="5"/><path d="M17 13l3-5h8l3 5"/><circle cx="24" cy="26" r="7"/></svg><b>We share it here</b><span>Photos and clips, for anyone who loves good food.</span></li>
   </ol>
  </div>
 </section>
@@ -766,8 +709,8 @@ footer p{color:var(--muted)}
 
 <footer class="band" data-reef="r" style="padding-block:clamp(72px,8vw,110px) 48px">
  <div class="wrap">
-  <div><div class="logo"><img src="brand/logo.svg" width="38" height="38" alt=""><span>Tashi <em>on a roll</em></span></div><p style="margin:.5em 0 0">The pasta, bakes and breads we make together, classic and vegan.</p><p style="margin:.3em 0 0;font-size:15px" id="fpearls">Pearls found: 0 of 5</p></div>
-  <nav aria-label="Footer"><a href="#kitchen">Our kitchen</a><a href="#recipes">Recipes</a><a href="#builder">Make your own</a><a href="#story">Our story</a><a href="#play">Play</a><a href="#top">Back to the surface</a></nav>
+  <div><div class="logo"><img src="brand/logo.svg" width="38" height="38" alt=""><span>Tashi <em>on a roll</em></span></div><p style="margin:.5em 0 0">The pasta, bakes and breads we make together.</p><p style="margin:.3em 0 0;font-size:15px" id="fpearls">Pearls found: 0 of 5</p></div>
+  <nav aria-label="Footer"><a href="#kitchen">Our kitchen</a><a href="#recipes">Menu</a><a href="#builder">Make your own</a><a href="#story">Our story</a><a href="#play">Play</a><a href="#top">Back to the surface</a></nav>
  </div>
 </footer>
 
@@ -775,429 +718,26 @@ footer p{color:var(--muted)}
  <div class="media" id="lbMedia"></div>
  <div class="cap">
   <div><h3 id="lbTitle"></h3><p id="lbText"></p></div>
-  <div class="dnav"><button id="lbRec" class="go" hidden>See the recipe</button><button id="lbPrev" aria-label="Previous">‹</button><button id="lbNext" aria-label="Next">›</button><button id="lbClose" class="close">Close</button></div>
+  <div class="dnav"><button id="lbPrev" aria-label="Previous">‹</button><button id="lbNext" aria-label="Next">›</button><button id="lbClose" class="close">Close</button></div>
  </div>
 </dialog>
 
-<dialog id="rv" aria-labelledby="rvTitle">
- <div class="rv-top">
-  <div class="rv-pic" id="rvPic"></div>
-  <div class="rv-intro">
-   <span class="depth" id="rvCat"></span>
-   <h2 id="rvTitle"></h2>
-   <p id="rvBlurb"></p>
-   <ul class="facts" id="rvFacts"></ul>
-   <div class="ctrls">
-    <div class="stepper"><button id="sMinus" aria-label="Fewer">−</button><output id="sOut" aria-live="polite"></output><button id="sPlus" aria-label="More">+</button></div>
-    <div class="seg" id="rvMode" role="group" aria-label="Version"><button data-m="classic" aria-pressed="true">Classic</button><button data-m="vegan" class="vg" aria-pressed="false"><svg class="leaf" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14C2 6 7 2 14 2c0 8-4 12-12 12Z" fill="currentColor"/></svg>Vegan</button></div>
-   </div>
-   <p class="vnote" id="rvVnote" hidden></p>
-  </div>
- </div>
- <div class="rv-body">
-  <div><h3>Ingredients <small id="rvTick"></small></h3><ul class="ings" id="rvIngs"></ul></div>
-  <div><h3>Method <small id="rvDone"></small></h3><ol class="steps-list" id="rvSteps"></ol><p class="tip" id="rvTip"></p></div>
- </div>
- <div class="rv-foot"><span>Tap a step when you finish it to keep your place.</span><div class="dnav"><button id="rvPrev">‹ Previous</button><button id="rvNext">Next ›</button><button id="rvClose" class="close">Close</button></div></div>
-</dialog>
 
 <div id="toast" role="status"></div>
 
 <script>
-const RECIPES = [
-  {
-    "id": "greek-pasta-salad",
-    "name": "Greek pasta salad",
-    "cat": "Savoury",
-    "blurb": "Short pasta with crisp cucumber, sweet tomatoes, olives and feta in a zesty lemon and oregano dressing.",
-    "mins": 30,
-    "active": 20,
-    "serves": 4,
-    "unit": "servings",
-    "level": "Easy",
-    "veganAsIs": false,
-    "ing": [
-      {"q": 250, "u": "g", "n": "short pasta, such as fusilli or penne"},
-      {"q": 1, "u": "", "n": "small red onions, thinly sliced", "one": "small red onion, thinly sliced"},
-      {"q": 1, "u": "", "n": "cucumbers, diced", "one": "cucumber, diced"},
-      {"q": 250, "u": "g", "n": "cherry tomatoes, halved"},
-      {"q": 80, "u": "g", "n": "pitted kalamata olives, halved"},
-      {"q": 200, "u": "g", "n": "feta", "v": {"q": 200, "u": "g", "n": "vegan feta-style cheese"}},
-      {"q": 5, "u": "tbsp", "n": "extra virgin olive oil"},
-      {"q": 1, "u": "", "n": "lemons, zested and juiced", "one": "lemon, zested and juiced"},
-      {"q": 1, "u": "", "n": "garlic cloves, crushed", "one": "garlic clove, crushed"},
-      {"q": 2, "u": "tsp", "n": "dried oregano"},
-      {"q": null, "u": "", "n": "salt and black pepper, to taste"}
-    ],
-    "steps": [
-      "Soak the sliced red onion in a bowl of cold water for 10 minutes to soften its bite, then drain well.",
-      "Meanwhile, cook the pasta in a large pan of well-salted boiling water until just al dente, about 10 minutes.",
-      "Drain the pasta, rinse under cold running water until cool, then drain thoroughly and tip into a large bowl.",
-      "Whisk the olive oil, lemon zest and juice, garlic, oregano and a pinch of salt and pepper together in a small bowl.",
-      "Add the cucumber, tomatoes, onion and olives to the pasta, pour over the dressing and toss well.",
-      "Crumble in most of the feta and fold through gently, then scatter the rest over the top.",
-      "Taste, adjust the seasoning and serve, or cover and chill for up to 1 day."
-    ],
-    "tip": "If you make it ahead, keep back a few spoonfuls of dressing; the pasta soaks it up as it sits, so stir the rest through just before serving."
-  },
-  {
-    "id": "chocolate-nuts-cookie",
-    "name": "Chocolate nuts cookie",
-    "cat": "Sweet",
-    "blurb": "Chewy, golden cookies packed with dark chocolate chunks and plenty of toasted hazelnuts and mixed nuts.",
-    "mins": 70,
-    "active": 25,
-    "serves": 14,
-    "unit": "cookies",
-    "level": "Easy",
-    "veganAsIs": false,
-    "ing": [
-      {"q": 100, "u": "g", "n": "blanched hazelnuts"},
-      {"q": 50, "u": "g", "n": "mixed nuts, such as walnuts, pecans or almonds"},
-      {"q": 125, "u": "g", "n": "unsalted butter, melted and cooled slightly", "v": {"q": 125, "u": "g", "n": "plant butter (block), melted and cooled slightly"}},
-      {"q": 150, "u": "g", "n": "light brown soft sugar"},
-      {"q": 50, "u": "g", "n": "caster sugar"},
-      {"q": 1, "u": "", "n": "large eggs", "one": "large egg", "v": {"q": 1, "u": "", "n": "flax eggs", "one": "flax egg"}},
-      {"q": 1, "u": "tsp", "n": "vanilla extract"},
-      {"q": 200, "u": "g", "n": "plain flour"},
-      {"q": 0.5, "u": "tsp", "n": "bicarbonate of soda"},
-      {"q": 0.5, "u": "tsp", "n": "fine salt"},
-      {"q": 150, "u": "g", "n": "dark chocolate, roughly chopped", "v": {"q": 150, "u": "g", "n": "dairy-free dark chocolate, roughly chopped"}},
-      {"q": null, "u": "", "n": "flaky sea salt, to finish (optional)"}
-    ],
-    "steps": [
-      "Toast the hazelnuts and mixed nuts in a dry frying pan over a medium heat for 5–6 minutes, shaking often, until golden and fragrant; cool, then roughly chop.",
-      "Whisk the melted butter with both sugars until smooth, then beat in the egg and vanilla until glossy and slightly thickened.",
-      "Stir in the flour, bicarbonate of soda and fine salt until just combined, then fold in the chocolate and most of the nuts, keeping a handful back.",
-      "Cover and chill the dough for 30 minutes so it firms up.",
-      "Towards the end of the chilling time, heat the oven to 180°C (160°C fan) and line two baking trays with baking paper.",
-      "Roll the dough into balls of about 60 g, set them well apart on the trays and press the reserved nuts on top.",
-      "Bake for 10–12 minutes until golden at the edges but still soft in the centre, then sprinkle with flaky salt, if using.",
-      "Leave on the trays for 10 minutes to firm up, then move to a wire rack to cool."
-    ],
-    "vnote": "Make the flax egg before you start: stir 1 tbsp ground flaxseed into 3 tbsp water per flax egg and leave for 10 minutes to thicken.",
-    "tip": "For thicker, chewier cookies, chill the dough overnight; the dough balls also freeze well and can be baked from frozen with 2 minutes extra."
-  },
-  {
-    "id": "strawberry-tiramisu",
-    "name": "Strawberry tiramisu",
-    "cat": "Sweet",
-    "blurb": "Strawberry-soaked sponge fingers layered with vanilla mascarpone cream and fresh berries, chilled until set.",
-    "mins": 260,
-    "active": 20,
-    "serves": 6,
-    "unit": "servings",
-    "level": "Easy",
-    "veganAsIs": false,
-    "ing": [
-      {"q": 200, "u": "g", "n": "strawberries, hulled, for the syrup"},
-      {"q": 50, "u": "g", "n": "caster sugar"},
-      {"q": 100, "u": "ml", "n": "cold water"},
-      {"q": 1, "u": "tbsp", "n": "lemon juice"},
-      {"q": 250, "u": "g", "n": "mascarpone", "v": {"q": 250, "u": "g", "n": "full-fat vegan cream cheese"}},
-      {"q": 60, "u": "g", "n": "icing sugar"},
-      {"q": 1, "u": "tsp", "n": "vanilla extract"},
-      {"q": 300, "u": "ml", "n": "double cream", "v": {"q": 300, "u": "ml", "n": "whippable plant-based cream"}},
-      {"q": 200, "u": "g", "n": "sponge fingers", "v": {"q": 200, "u": "g", "n": "egg-free sponge fingers"}},
-      {"q": 400, "u": "g", "n": "strawberries, hulled and sliced"}
-    ],
-    "steps": [
-      "Blend the syrup strawberries with the caster sugar, water and lemon juice until smooth, then sieve into a shallow dish.",
-      "Beat the mascarpone, icing sugar and vanilla in a large bowl until smooth.",
-      "Pour in the cream and whisk until the mixture holds soft, spoonable peaks; stop before it turns stiff.",
-      "Dip half the sponge fingers in the strawberry syrup for about 1 second per side and lay them snugly in a 20 cm square dish (or a 1.5 litre dish).",
-      "Spread over half the cream, then scatter with half the sliced strawberries.",
-      "Dip the remaining sponge fingers, lay them on top and spread with the rest of the cream, smoothing the surface.",
-      "Cover and chill for at least 4 hours, or overnight, then top with the remaining strawberries just before serving."
-    ],
-    "vnote": "Whip the plant cream to firm peaks on its own first, then gently fold in the beaten vegan cream cheese, sugar and vanilla, as plant versions can turn runny if whisked hard together.",
-    "tip": "Keep the dipping brief, as the sponge fingers carry on softening while the tiramisu chills; it is best eaten within 2 days."
-  },
-  {
-    "id": "cream-cheese-wontons",
-    "name": "Cream cheese wontons",
-    "cat": "Savoury",
-    "blurb": "Crisp golden wontons with a creamy garlic and spring onion filling, served with a sweet chilli dip.",
-    "mins": 45,
-    "active": 40,
-    "serves": 24,
-    "unit": "wontons",
-    "level": "Easy",
-    "veganAsIs": false,
-    "ing": [
-      {"q": 200, "u": "g", "n": "full-fat cream cheese, softened", "v": {"q": 200, "u": "g", "n": "vegan cream cheese, softened"}},
-      {"q": 2, "u": "", "n": "spring onions, finely chopped", "one": "spring onion, finely chopped"},
-      {"q": 1, "u": "", "n": "garlic cloves, crushed", "one": "garlic clove, crushed"},
-      {"q": 1, "u": "tsp", "n": "soy sauce"},
-      {"q": null, "u": "", "n": "salt and white pepper, to taste"},
-      {"q": 24, "u": "", "n": "square wonton wrappers", "one": "square wonton wrapper", "v": {"q": 24, "u": "", "n": "egg-free square wonton wrappers", "one": "egg-free square wonton wrapper"}},
-      {"q": 750, "u": "ml", "n": "vegetable oil, for frying"},
-      {"q": 120, "u": "ml", "n": "sweet chilli sauce"},
-      {"q": 1, "u": "tbsp", "n": "lime juice"}
-    ],
-    "steps": [
-      "Beat the cream cheese, spring onions, garlic, soy sauce and a pinch of salt and white pepper in a bowl until smooth.",
-      "Work with a few wrappers at a time, keeping the rest under a damp tea towel so they don't dry out.",
-      "Put a heaped teaspoon of filling in the centre of each wrapper, brush the edges with water and fold into a triangle, pressing out any air as you seal.",
-      "Dab a little water on one of the side corners, bring the two side corners together and press to seal, then set on a lightly floured tray.",
-      "Pour the oil into a deep pan or wok to about 5 cm deep and heat to 180°C, or until a cube of bread browns in 30 seconds.",
-      "Fry the wontons in small batches for 2–3 minutes, turning once, until crisp and golden, then drain on kitchen paper.",
-      "For an air fryer, brush or spray the wontons lightly with oil and cook at 190°C for 6–8 minutes, turning halfway; or bake on a lined tray at 200°C (180°C fan) for 10–12 minutes.",
-      "Stir the lime juice into the sweet chilli sauce and serve with the hot wontons."
-    ],
-    "vnote": "If your vegan cream cheese is very soft, chill the filling for 15 minutes so it is easier to spoon and seal.",
-    "tip": "Fold them up to a day ahead and keep covered in the fridge, or freeze on a tray, then bag up and fry from frozen, adding a minute to the cooking time."
-  },
-  {
-    "id": "chocolate-strawberry-shortcake",
-    "name": "Chocolate strawberry shortcake",
-    "cat": "Sweet",
-    "blurb": "Soft chocolate sponge layered with vanilla whipped cream and plenty of fresh, juicy strawberries.",
-    "mins": 125,
-    "active": 35,
-    "serves": 10,
-    "unit": "slices",
-    "level": "Medium",
-    "veganAsIs": false,
-    "ing": [
-      {"q": 200, "u": "g", "n": "plain flour"},
-      {"q": 40, "u": "g", "n": "cocoa powder"},
-      {"q": 200, "u": "g", "n": "caster sugar"},
-      {"q": 1.5, "u": "tsp", "n": "baking powder"},
-      {"q": 0.5, "u": "tsp", "n": "bicarbonate of soda"},
-      {"q": 0.25, "u": "tsp", "n": "fine salt"},
-      {"q": 2, "u": "", "n": "large eggs", "one": "large egg", "v": {"q": 2, "u": "", "n": "flax eggs", "one": "flax egg"}},
-      {"q": 175, "u": "ml", "n": "whole milk", "v": {"q": 175, "u": "ml", "n": "oat milk"}},
-      {"q": 100, "u": "ml", "n": "sunflower oil, plus a little for the tins"},
-      {"q": 2, "u": "tsp", "n": "vanilla extract"},
-      {"q": 120, "u": "ml", "n": "hot water or hot coffee"},
-      {"q": 400, "u": "ml", "n": "double cream", "v": {"q": 400, "u": "ml", "n": "whippable plant-based cream"}},
-      {"q": 3, "u": "tbsp", "n": "icing sugar"},
-      {"q": 500, "u": "g", "n": "strawberries, hulled"}
-    ],
-    "steps": [
-      "Heat the oven to 180°C (160°C fan). Oil two 20 cm round cake tins and line the bases with baking paper.",
-      "Whisk the flour, cocoa, caster sugar, baking powder, bicarbonate of soda and salt together in a large bowl.",
-      "Whisk the eggs, milk, oil and half the vanilla in a jug, stir into the dry ingredients, then stir in the hot water to make a smooth, fairly runny batter.",
-      "Divide between the tins and bake for 22–25 minutes, until risen and a skewer pushed into the centre comes out clean.",
-      "Cool in the tins for 10 minutes, then turn out onto a wire rack and leave to cool completely, about 1 hour.",
-      "Slice most of the strawberries, keeping a few of the best ones halved for the top.",
-      "Whip the cream with the icing sugar and the remaining vanilla until it just holds soft peaks.",
-      "Set one sponge on a plate, spread with half the cream and cover with the sliced strawberries, then top with the second sponge.",
-      "Spread over the rest of the cream, arrange the halved strawberries on top and serve, or chill for up to 3 hours."
-    ],
-    "vnote": "Make the flax eggs first (1 tbsp ground flaxseed stirred into 3 tbsp water per flax egg, left for 10 minutes), and chill the plant cream well before whipping.",
-    "tip": "Assemble no more than a few hours before serving so the sponge stays light; the unfilled sponges keep for 2 days well wrapped, or can be frozen for a month."
-  },
-  {
-    "id": "focaccia",
-    "name": "Focaccia",
-    "cat": "Savoury",
-    "blurb": "Airy, golden olive-oil focaccia, dimpled and topped with rosemary, flaky salt and optional jalapeño.",
-    "mins": 180,
-    "active": 25,
-    "serves": 12,
-    "unit": "slices",
-    "level": "Easy",
-    "veganAsIs": true,
-    "ing": [
-      {"q": 500, "u": "g", "n": "strong white bread flour"},
-      {"q": 7, "u": "g", "n": "fast-action dried yeast"},
-      {"q": 10, "u": "g", "n": "fine salt"},
-      {"q": 400, "u": "ml", "n": "lukewarm water"},
-      {"q": 6, "u": "tbsp", "n": "extra virgin olive oil"},
-      {"q": 3, "u": "", "n": "rosemary sprigs, leaves picked", "one": "rosemary sprig, leaves picked"},
-      {"q": 1, "u": "tsp", "n": "flaky sea salt"},
-      {"q": 1, "u": "", "n": "jalapeños, very thinly sliced (optional)", "one": "jalapeño, very thinly sliced (optional)"}
-    ],
-    "steps": [
-      "Mix the flour, yeast and fine salt in a large bowl, add the water and a third of the oil, and stir into a sticky, shaggy dough.",
-      "Cover and leave for 30 minutes, then, with wet hands, stretch one side of the dough up and fold it over; turn the bowl and repeat 4 times.",
-      "Cover again and leave in a warm place for about 1 hour, until doubled and bubbly.",
-      "Pour another third of the oil into a 23×33 cm baking tin, tip in the dough and gently stretch it towards the corners; leave for 40 minutes until puffy.",
-      "Meanwhile, heat the oven to 220°C (200°C fan).",
-      "Oil your fingertips and press deep dimples all over the dough, then drizzle with the remaining oil and scatter with the rosemary, flaky salt and jalapeño slices, if using.",
-      "Bake for 22–25 minutes until deep golden on top and crisp underneath.",
-      "Cool in the tin for 5 minutes, then lift onto a wire rack; serve warm or at room temperature."
-    ],
-    "tip": "For a deeper flavour and bigger bubbles, chill the covered dough overnight after the folds, then stretch it into the tin and let it come back to room temperature before dimpling."
-  },
-  {
-    "id": "open-toasts",
-    "name": "Open toasts",
-    "cat": "Savoury",
-    "blurb": "Thick golden toast spread with our garlic and herb whipped cream cheese dip, topped with red pepper, basil, toasted hazelnuts and honey.",
-    "mins": 25,
-    "active": 25,
-    "serves": 4,
-    "unit": "toasts",
-    "level": "Easy",
-    "veganAsIs": false,
-    "ing": [
-      {"q": 40, "u": "g", "n": "blanched hazelnuts"},
-      {"q": 200, "u": "g", "n": "full-fat cream cheese", "v": {"q": 200, "u": "g", "n": "vegan cream cheese"}},
-      {"q": 1, "u": "tsp", "n": "dried parsley"},
-      {"q": 2, "u": "", "n": "garlic cloves, finely chopped", "one": "garlic clove, finely chopped"},
-      {"q": 4, "u": "tbsp", "n": "extra virgin olive oil"},
-      {"q": null, "u": "", "n": "salt and black pepper, to taste"},
-      {"q": 4, "u": "", "n": "thick slices of focaccia or sourdough", "one": "thick slice of focaccia or sourdough"},
-      {"q": 1, "u": "", "n": "red peppers, deseeded and cut into thin strips", "one": "red pepper, deseeded and cut into thin strips"},
-      {"q": 10, "u": "g", "n": "fresh basil leaves"},
-      {"q": 2, "u": "tsp", "n": "runny honey", "v": {"q": 2, "u": "tsp", "n": "maple syrup"}},
-      {"q": 0.25, "u": "tsp", "n": "chilli flakes (optional)"}
-    ],
-    "steps": [
-      "Toast the hazelnuts in a dry frying pan over a medium heat for 4–5 minutes, shaking often, until golden, then cool and roughly chop.",
-      "Warm half the oil in a small pan over a low heat, add the garlic and cook gently for 2–3 minutes until soft and fragrant but not coloured, then leave to cool.",
-      "Whip the cream cheese with the dried parsley and a pinch of salt and pepper until light and fluffy, then fold through the garlic and its oil. This is the same garlic and herb dip from our cheese board.",
-      "Brush the bread with the remaining oil and toast on a hot griddle pan or under the grill for 2–3 minutes per side, until golden and crisp at the edges.",
-      "Spread the warm toasts thickly with the whipped cream cheese dip.",
-      "Top with the pepper strips, basil leaves and chopped hazelnuts.",
-      "Drizzle with the honey, add a pinch of chilli flakes if you like, and serve straight away."
-    ],
-    "tip": "Any of the whipped cream cheese dips from our board works on these toasts. The dip keeps for 3 days in a covered tub in the fridge, so make it ahead and the toasts take 10 minutes."
-  },
-  {
-    "id": "butterscotch-nuts",
-    "name": "Butterscotch nuts",
-    "cat": "Sweet",
-    "blurb": "Crunchy mixed nuts in a glossy butter and brown sugar butterscotch, finished with a pinch of salt.",
-    "mins": 55,
-    "active": 15,
-    "serves": 8,
-    "unit": "servings",
-    "level": "Easy",
-    "veganAsIs": false,
-    "ing": [
-      {"q": 300, "u": "g", "n": "mixed unsalted nuts, such as almonds, cashews, pecans and hazelnuts"},
-      {"q": 60, "u": "g", "n": "unsalted butter", "v": {"q": 60, "u": "g", "n": "plant butter (block)"}},
-      {"q": 100, "u": "g", "n": "light brown soft sugar"},
-      {"q": 0.5, "u": "tsp", "n": "vanilla extract"},
-      {"q": 0.25, "u": "tsp", "n": "fine salt"},
-      {"q": null, "u": "", "n": "flaky sea salt, to finish"}
-    ],
-    "steps": [
-      "Heat the oven to 170°C (150°C fan) and line a large baking tray with baking paper.",
-      "Melt the butter and sugar together in a saucepan over a medium heat, stirring, until smooth, then let it bubble for 1 minute.",
-      "Take off the heat, stir in the vanilla and fine salt, then tip in the nuts and stir until every nut is coated.",
-      "Spread the nuts out in a single layer on the tray and bake for 15–18 minutes, stirring every 5 minutes, until glossy, bubbling and toasted.",
-      "Sprinkle with a little flaky salt and leave to cool completely on the tray, about 30 minutes, so the butterscotch sets crisp.",
-      "Break into clusters or single nuts and store in an airtight jar for up to 2 weeks."
-    ],
-    "vnote": "Use a firm block-style plant butter rather than a soft spread so the coating sets crisp rather than sticky.",
-    "tip": "Prefer the hob? Stir the coated nuts in a wide frying pan over a medium-low heat for 8–10 minutes until glossy, watching closely as the sugar can catch quickly."
-  },
-  {
-    "id": "cinnamon-rolls",
-    "name": "Cinnamon rolls",
-    "cat": "Sweet",
-    "blurb": "Soft, pillowy rolls swirled with buttery cinnamon sugar and spread with a tangy cream cheese glaze.",
-    "mins": 180,
-    "active": 45,
-    "serves": 12,
-    "unit": "rolls",
-    "level": "Medium",
-    "veganAsIs": false,
-    "ing": [
-      {"q": 250, "u": "ml", "n": "whole milk", "v": {"q": 250, "u": "ml", "n": "oat milk"}},
-      {"q": 60, "u": "g", "n": "unsalted butter, melted", "v": {"q": 60, "u": "g", "n": "plant butter (block), melted"}},
-      {"q": 1, "u": "", "n": "large eggs", "one": "large egg", "v": {"q": 1, "u": "", "n": "flax eggs", "one": "flax egg"}},
-      {"q": 500, "u": "g", "n": "strong white bread flour, plus extra for dusting"},
-      {"q": 7, "u": "g", "n": "fast-action dried yeast"},
-      {"q": 50, "u": "g", "n": "caster sugar"},
-      {"q": 1, "u": "tsp", "n": "fine salt"},
-      {"q": 100, "u": "g", "n": "unsalted butter, very soft, for the filling", "v": {"q": 100, "u": "g", "n": "plant butter (block), very soft, for the filling"}},
-      {"q": 100, "u": "g", "n": "light brown soft sugar"},
-      {"q": 1.5, "u": "tbsp", "n": "ground cinnamon"},
-      {"q": 120, "u": "g", "n": "full-fat cream cheese, softened", "v": {"q": 120, "u": "g", "n": "vegan cream cheese, softened"}},
-      {"q": 125, "u": "g", "n": "icing sugar"},
-      {"q": 1, "u": "tsp", "n": "vanilla extract"}
-    ],
-    "steps": [
-      "Warm the milk until just lukewarm, then take off the heat and whisk in the melted butter and the egg.",
-      "Mix the flour, yeast, caster sugar and salt in a large bowl, pour in the milk mixture and bring together into a soft, slightly sticky dough.",
-      "Knead on a lightly floured surface for 10 minutes until smooth and springy, or for 6 minutes in a stand mixer with a dough hook.",
-      "Put the dough in a clean bowl, cover and leave in a warm place for about 1 hour, until doubled in size.",
-      "Beat the soft butter, brown sugar and cinnamon into a spreadable paste, and line a 23×33 cm tin with baking paper.",
-      "Roll the dough into a large rectangle about 5 mm thick, spread the filling right to the edges, then roll up tightly from a long side.",
-      "Cut into slices about 4 cm thick, sit them cut-side up in the tin, cover and leave to rise for 45 minutes until puffy, heating the oven to 190°C (170°C fan) meanwhile.",
-      "Bake for 22–25 minutes until golden, covering loosely with foil if they brown too quickly.",
-      "Cool for 10 minutes, beat the cream cheese, icing sugar and vanilla until smooth, then spread over the warm rolls."
-    ],
-    "vnote": "Make the flax egg first (1 tbsp ground flaxseed stirred into 3 tbsp water per flax egg, left for 10 minutes), then whisk it into the warm oat milk and melted plant butter.",
-    "tip": "For fresh rolls in the morning, shape them the night before, cover and chill in the tin, then leave at room temperature for 45 minutes before baking."
-  },
-  {
-    "id": "sandwiches",
-    "name": "Sandwiches",
-    "cat": "Savoury",
-    "blurb": "Crisp pressed sandwiches filled with pesto, sweet roasted vegetables and melting mozzarella.",
-    "mins": 45,
-    "active": 20,
-    "serves": 4,
-    "unit": "sandwiches",
-    "level": "Easy",
-    "veganAsIs": false,
-    "ing": [
-      {"q": 2, "u": "", "n": "red or yellow peppers, deseeded and cut into strips", "one": "red or yellow pepper, deseeded and cut into strips"},
-      {"q": 1, "u": "", "n": "courgettes, sliced lengthways into thin strips", "one": "courgette, sliced lengthways into thin strips"},
-      {"q": 1, "u": "", "n": "red onions, cut into thin wedges", "one": "red onion, cut into thin wedges"},
-      {"q": 3, "u": "tbsp", "n": "olive oil"},
-      {"q": null, "u": "", "n": "salt and black pepper, to taste"},
-      {"q": 8, "u": "", "n": "slices of sourdough or other good bread", "one": "slice of sourdough or other good bread"},
-      {"q": 4, "u": "tbsp", "n": "basil pesto", "v": {"q": 4, "u": "tbsp", "n": "vegan basil pesto"}},
-      {"q": 250, "u": "g", "n": "mozzarella, drained, patted dry and sliced", "v": {"q": 250, "u": "g", "n": "vegan mozzarella-style cheese, sliced"}}
-    ],
-    "steps": [
-      "Heat the oven to 220°C (200°C fan). Toss the peppers, courgette and onion with two-thirds of the oil and a good pinch of salt and pepper, then spread out in a single layer on a large baking tray.",
-      "Roast for 25 minutes, turning once, until soft and lightly charred at the edges.",
-      "Spread one side of each slice of bread with pesto.",
-      "Layer half the slices, pesto side up, with half the mozzarella, the roasted vegetables and the rest of the mozzarella, then top with the remaining slices, pesto side down.",
-      "Brush the outsides of the sandwiches with the remaining oil.",
-      "Cook in a large frying pan or griddle pan over a medium heat for 3–4 minutes per side, pressing down with a heavy pan, until golden and the cheese has melted; a sandwich press takes 4–5 minutes.",
-      "Rest for 1 minute, then cut in half and serve hot."
-    ],
-    "vnote": "Vegan mozzarella melts more slowly, so cook the sandwiches over a medium-low heat for a little longer, with a lid on the pan for the first side.",
-    "tip": "It is endlessly adaptable: swap in aubergine, mushrooms, spinach or sun-dried tomatoes, any good melting cheese and whatever bread you have. Roast a double tray of vegetables and keep them in the fridge for up to 3 days for quick lunches."
-  },
-  {
-    "id": "pumpkin-hummus-salad",
-    "name": "Pumpkin hummus salad",
-    "cat": "Savoury",
-    "blurb": "Silky hummus topped with crispy chickpeas, golden garlic and sesame, with charred pumpkin wedges and a fresh orange and frilly lettuce salad.",
-    "mins": 50,
-    "active": 20,
-    "serves": 2,
-    "unit": "servings",
-    "level": "Easy",
-    "veganAsIs": true,
-    "ing": [
-      {"q": 600, "u": "g", "n": "pumpkin or butternut squash, deseeded and cut into wedges about 2 cm thick"},
-      {"q": 3, "u": "tbsp", "n": "olive oil"},
-      {"q": 1, "u": "", "n": "tins of chickpeas (400 g each)", "one": "tin of chickpeas (400 g)"},
-      {"q": 2, "u": "tbsp", "n": "tahini"},
-      {"q": 1, "u": "", "n": "small garlic cloves, crushed", "one": "small garlic clove, crushed"},
-      {"q": 3, "u": "tbsp", "n": "lemon juice"},
-      {"q": 4, "u": "tbsp", "n": "extra virgin olive oil"},
-      {"q": 1, "u": "tbsp", "n": "sesame seeds"},
-      {"q": 2, "u": "", "n": "garlic cloves, thinly sliced", "one": "garlic clove, thinly sliced"},
-      {"q": 1, "u": "", "n": "oranges, peeled and segmented", "one": "orange, peeled and segmented"},
-      {"q": 100, "u": "g", "n": "frilly green lettuce, such as frisée or green oak leaf, torn"},
-      {"q": 0.5, "u": "tsp", "n": "chilli flakes"},
-      {"q": null, "u": "", "n": "salt and black pepper, to taste"}
-    ],
-    "steps": [
-      "Heat the oven to 220°C (200°C fan). Toss the pumpkin wedges with two-thirds of the olive oil and a good pinch of salt and pepper, then spread out in a single layer on a large baking tray.",
-      "Roast for 30–35 minutes, turning halfway, until tender all the way through and charred at the edges.",
-      "Meanwhile, drain the chickpeas over a bowl, keeping the liquid. Pat a third of them very dry with kitchen paper, toss with the remaining olive oil and a pinch of salt on a small tray, and roast alongside the pumpkin for 20–25 minutes, shaking once, until crisp and golden.",
-      "Blitz the rest of the chickpeas with the tahini, crushed garlic, two-thirds of the lemon juice, half the extra virgin olive oil and a pinch of salt in a food processor for about 3 minutes, adding 2–3 tbsp of the reserved chickpea liquid, until very smooth and creamy.",
-      "Toast the sesame seeds in a small dry frying pan over a medium heat for 2–3 minutes until golden, then tip onto a plate. Turn the heat down to low, add the remaining extra virgin olive oil and the sliced garlic and cook for 3–4 minutes, stirring, until pale golden, then lift the garlic onto kitchen paper (it crisps as it cools) and set the oil aside to cool.",
-      "Whisk the garlic oil with the remaining lemon juice, any juice from segmenting the orange and a pinch of salt and pepper, then gently toss with the lettuce and orange segments.",
-      "Spread the hummus over one side of each plate, lay the roasted pumpkin across the middle and pile the salad alongside.",
-      "Scatter the hummus with the crispy chickpeas, sesame seeds, golden garlic and chilli flakes, and serve while the pumpkin is still warm."
-    ],
-    "tip": "The hummus keeps for 4 days in a covered tub in the fridge, so it can be made ahead; roast the chickpeas on the day, though, as they lose their crunch once stored."
-  }
+const RECIPES=[
+ {"id":"greek-pasta-salad","name":"Greek pasta salad","cat":"Savoury","blurb":"Short pasta with crisp cucumber, sweet tomatoes, olives and feta in a zesty lemon and oregano dressing."},
+ {"id":"chocolate-nuts-cookie","name":"Chocolate nuts cookie","cat":"Sweet","blurb":"Chewy, golden cookies packed with dark chocolate chunks and plenty of toasted hazelnuts and mixed nuts."},
+ {"id":"strawberry-tiramisu","name":"Strawberry tiramisu","cat":"Sweet","blurb":"Strawberry-soaked sponge fingers layered with vanilla mascarpone cream and fresh berries, chilled until set."},
+ {"id":"cream-cheese-wontons","name":"Cream cheese wontons","cat":"Savoury","blurb":"Crisp golden wontons with a creamy garlic and spring onion filling, served with a sweet chilli dip."},
+ {"id":"chocolate-strawberry-shortcake","name":"Chocolate strawberry shortcake","cat":"Sweet","blurb":"Soft chocolate sponge layered with vanilla whipped cream and plenty of fresh, juicy strawberries."},
+ {"id":"focaccia","name":"Focaccia","cat":"Savoury","blurb":"Airy, golden olive-oil focaccia, dimpled and topped with rosemary, flaky salt and optional jalapeño."},
+ {"id":"open-toasts","name":"Open toasts","cat":"Savoury","blurb":"Thick golden toast spread with our garlic and herb whipped cream cheese dip, topped with red pepper, basil, toasted hazelnuts and honey."},
+ {"id":"butterscotch-nuts","name":"Butterscotch nuts","cat":"Sweet","blurb":"Crunchy mixed nuts in a glossy butter and brown sugar butterscotch, finished with a pinch of salt."},
+ {"id":"cinnamon-rolls","name":"Cinnamon rolls","cat":"Sweet","blurb":"Soft, pillowy rolls swirled with buttery cinnamon sugar and spread with a tangy cream cheese glaze."},
+ {"id":"sandwiches","name":"Sandwiches","cat":"Savoury","blurb":"Crisp pressed sandwiches filled with pesto, sweet roasted vegetables and melting mozzarella."},
+ {"id":"pumpkin-hummus-salad","name":"Pumpkin hummus salad","cat":"Savoury","blurb":"Silky hummus topped with crispy chickpeas, golden garlic and sesame, with charred pumpkin wedges and a fresh orange and frilly lettuce salad."}
 ];
 
 </script>
@@ -1305,7 +845,7 @@ $$('.manta').forEach(s=>s.innerHTML=`<g opacity=".72"><g class="wings"><path d="
 /* ---------- pearl hunt ---------- */
 const pearlSvg='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="14" fill="#000" opacity=".25"/><circle cx="20" cy="19" r="14" fill="url(#pg)"/><ellipse cx="15" cy="13" rx="5" ry="3.4" fill="#fff" opacity=".95"/></svg>';
 $$('.pearl').forEach(b=>b.innerHTML=pearlSvg);
-const pName={1:'the oyster on the rocks at the top',2:'the kitchen photos',3:'the recipes',4:'the whipped cheese plate',5:'the games near the bottom'};
+const pName={1:'the oyster on the rocks at the top',2:'the kitchen photos',3:'our menu',4:'the whipped cheese plate',5:'the games near the bottom'};
 const got=new Set();
 try{(JSON.parse(localStorage.getItem('nb-pearls')||'[]')||[]).forEach(n=>{if(pName[n])got.add(String(n))})}catch(e){}
 const savePearls=()=>{try{localStorage.setItem('nb-pearls',JSON.stringify([...got]))}catch(e){}};
@@ -1421,10 +961,9 @@ addEventListener('load',()=>{docSpan=Math.max(1,document.documentElement.scrollH
 /* reveal on scroll */
 if(!calm&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('.rise').forEach(el=>io.observe(el))}else $$('.rise').forEach(el=>el.classList.add('in'));
 
-/* ---------- recipes ---------- */
+/* ---------- menu ---------- */
 const recipes=typeof RECIPES!=='undefined'?RECIPES:[];
-const recPhoto={'Chocolate nuts cookie':'nut-cookies.jpg','Pumpkin hummus salad':'hummus-plate.jpg','Chocolate strawberry shortcake':'strawberry-shortcake.jpg','Open toasts':'cheese-toast.jpg'};
-const ico={
+const recPhoto={'Chocolate nuts cookie':'nut-cookies.jpg','Pumpkin hummus salad':'hummus-plate.jpg','Chocolate strawberry shortcake':'strawberry-shortcake.jpg','Open toasts':'cheese-toast.jpg'};const ico={
  bowl:'<path d="M8 30h48c0 13-10 22-24 22S8 43 8 30Z"/><path d="M16 30c2-6 6-9 10-8M27 30c1-7 5-10 9-9M38 30c2-5 6-8 10-6"/><circle cx="22" cy="24" r="2.4"/><circle cx="42" cy="23" r="2.4"/><path d="M24 52h16"/>',
  cookie:'<path d="M50 20a22 22 0 1 1-12-8 6 6 0 0 0 6 6 6 6 0 0 0 6 2Z"/><path d="M24 26l3 2M36 34l2 3M24 40l3 1M40 44l1 3M30 46l2 1"/>',
  glass:'<path d="M12 20h40l-4 32H16Z"/><path d="M13.4 30h37.2M14.6 40h34.8"/><path d="M27 14c0-4 3-6 5-6s5 2 5 6c0 3-3 5-5 6-2-1-5-3-5-6Z"/>',
@@ -1438,81 +977,31 @@ const ico={
 };
 const icoFor=n=>{n=n.toLowerCase();const k=/cookie/.test(n)?'cookie':/pasta|salad/.test(n)?'bowl':/tiramisu/.test(n)?'glass':/wonton/.test(n)?'wonton':/cake/.test(n)?'cake':/focaccia/.test(n)?'focaccia':/toast/.test(n)?'toast':/nut/.test(n)?'nuts':/cinnamon|roll/.test(n)?'roll':'sandwich';return `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico[k]}</svg>`};
 const picFor=(r,lazy)=>recPhoto[r.name]?`<img src="photos/${recPhoto[r.name]}" alt="${esc(r.name)}, made in our kitchen"${lazy?' loading="lazy"':''}>`:icoFor(r.name);
-const tfmt=m=>m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?` ${m%60} min`:''}`;
-const hasVegan=r=>r.veganAsIs||r.ing.some(i=>i.v);
 $('#sRec').textContent=recipes.length;
-let rc='all',rqv='';
+let rc='all';
 const renderRecipes=()=>{
- const q=rqv.trim().toLowerCase();
- const list=recipes.filter(r=>(rc==='all'||r.cat===rc)&&(!q||(r.name+' '+r.blurb+' '+r.ing.map(i=>i.n+' '+(i.v?i.v.n:'')).join(' ')).toLowerCase().includes(q)));
- $('#rgrid').innerHTML=list.map(r=>{const i=recipes.indexOf(r);return `<button class="rcard" data-r="${i}"><div class="rtop">${picFor(r,true)}<span class="rnum">${String(i+1).padStart(2,'0')}</span></div><div class="rbody"><h3>${esc(r.name)}</h3><p>${esc(r.blurb)}</p><div class="rmeta"><span>${tfmt(r.mins)}</span><span>${r.serves} ${esc(r.unit)}</span><span>${r.level}</span>${hasVegan(r)?`<span class="vt">${leafSvg}${r.veganAsIs?'Vegan':'Vegan version'}</span>`:''}</div></div></button>`}).join('');
- $('#rempty').hidden=list.length>0;
+ const list=recipes.filter(r=>rc==='all'||r.cat===rc);
+ $('#rgrid').innerHTML=list.map(r=>{const i=recipes.indexOf(r);return `<article class="rcard" id="dish-${esc(r.id)}"><div class="rtop">${picFor(r,true)}<span class="rnum">${String(i+1).padStart(2,'0')}</span></div><div class="rbody"><h3>${esc(r.name)}</h3><p>${esc(r.blurb)}</p></div></article>`}).join('');
 };
 $$('#rTabs button').forEach(b=>b.addEventListener('click',()=>{rc=b.dataset.c;$$('#rTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderRecipes()}));
-$('#rq').addEventListener('input',e=>{rqv=e.target.value;renderRecipes()});
-$('#rgrid').addEventListener('click',e=>{const b=e.target.closest('.rcard');if(b)openRecipe(+b.dataset.r)});
-
-/* recipe viewer */
-const rv=$('#rv');let cur=0,serves=1,vmode='classic',checked=new Set(),done=new Set();
-try{if(localStorage.getItem('nb-veg')==='vegan')vmode='vegan'}catch(e){}
-const nice=(x,step)=>{const v=Math.round(x/step)*step;const w=Math.floor(v+1e-9),fr=Math.round((v-w)*100)/100;const fs={0:'',.25:'¼',.5:'½',.75:'¾'}[fr];if(fs===undefined)return String(f1(v));return w?`${w}${fs}`:(fs||String(step===1?1:'¼'))};
-const fmtQ=(q,u)=>{
- if(q==null)return '';
- if(u==='g'||u==='ml'){const v=q>=50?Math.round(q/5)*5:q>=10?Math.round(q):Math.round(q*10)/10;return `${v} ${u}`}
- if(u==='kg'||u==='l')return `${f1(q)} ${u}`;
- if(u==='tsp'||u==='tbsp')return `${nice(Math.max(q,.25),.25)} ${u}`;
- return nice(Math.max(q,.5),.5);
+const showDish=name=>{
+ const r=recipes.find(x=>x.name===name);if(!r)return;
+ if(rc!=='all'){const all=$('#rTabs button[data-c="all"]');if(all)all.click()}
+ const el=document.getElementById('dish-'+r.id);if(!el)return;
+ el.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
+ el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800);
 };
-const fmtIng=(i,scale)=>{
- const vg=vmode==='vegan'&&i.v,src=vg?i.v:i,q=src.q==null?null:src.q*scale;
- const shown=q==null?'':fmtQ(q,src.u),single=src.u===''&&src.one&&/^(½|1)$/.test(shown),name=single?src.one:src.n;
- return {q:shown,name,vg};
-};
-const renderRecipe=()=>{
- const r=recipes[cur],scale=serves/r.serves,isVeg=vmode==='vegan'&&!r.veganAsIs;
- $('#rvCat').textContent=`${String(cur+1).padStart(2,'0')} · ${r.cat}`;
- $('#rvTitle').textContent=r.name+(isVeg?' (vegan)':'');
- $('#rvBlurb').textContent=r.blurb;
- $('#rvPic').innerHTML=picFor(r,false);
- $('#rvFacts').innerHTML=`<li><b>${tfmt(r.mins)}</b>in total</li><li><b>${tfmt(r.active)}</b>hands on</li><li><b>${r.level}</b>to make</li>`;
- $('#sOut').textContent=`${serves} ${r.unit}`;
- $('#sMinus').disabled=serves<=1;$('#sPlus').disabled=serves>=r.serves*4;
- const seg=$('#rvMode');
- if(r.veganAsIs){seg.hidden=true}else{seg.hidden=false;$$('#rvMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===vmode))}
- const vn=$('#rvVnote');
- if(r.veganAsIs){vn.hidden=false;vn.innerHTML=`${leafSvg}<span>Vegan just as it is.</span>`}
- else if(isVeg){const sw=r.ing.filter(i=>i.v).length;vn.hidden=false;vn.innerHTML=`${leafSvg}<span>${sw} ingredient${sw===1?'':'s'} swapped.${r.vnote?' '+esc(r.vnote):''}</span>`}
- else vn.hidden=true;
- $('#rvIngs').innerHTML=r.ing.map((i,k)=>{const f=fmtIng(i,scale);return `<li><label><input type="checkbox" data-k="${k}"${checked.has(k)?' checked':''}><span>${f.q?`<span class="qty">${esc(f.q)}</span> `:''}${esc(f.name)}${f.vg?`<span class="sw">${leafSvg}swap</span>`:''}</span></label></li>`}).join('');
- const next=r.steps.findIndex((_,k)=>!done.has(k));
- $('#rvSteps').innerHTML=r.steps.map((s,k)=>`<li class="${done.has(k)?'done':''}${k===next?' next':''}"><button data-k="${k}" aria-pressed="${done.has(k)}">${esc(s)}</button></li>`).join('');
- $('#rvTick').textContent=`${checked.size} of ${r.ing.length} ready`;
- $('#rvDone').textContent=done.size===r.steps.length?'All done. Enjoy!':`${done.size} of ${r.steps.length} done`;
- $('#rvTip').innerHTML=`<b>Tip:</b> ${esc(r.tip)}`;
-};
-const openRecipe=i=>{cur=(i+recipes.length)%recipes.length;serves=recipes[cur].serves;checked=new Set();done=new Set();renderRecipe();if(!rv.open){if(rv.showModal){try{rv.showModal()}catch(e){rv.setAttribute('open','')}}else rv.setAttribute('open','')}rv.scrollTop=0};
-window.nbOpenRecipe=name=>{const i=recipes.findIndex(r=>r.name===name);if(i>=0)openRecipe(i)};
-$('#sMinus').addEventListener('click',()=>{if(serves>1){serves--;renderRecipe()}});
-$('#sPlus').addEventListener('click',()=>{serves++;renderRecipe()});
-$('#rvMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.m===vmode)return;vmode=b.dataset.m;try{localStorage.setItem('nb-veg',vmode)}catch(err){}renderRecipe();$(`#rvMode button[data-m="${vmode}"]`).focus()});
-$('#rvIngs').addEventListener('change',e=>{const k=+e.target.dataset.k;if(e.target.checked)checked.add(k);else checked.delete(k);$('#rvTick').textContent=`${checked.size} of ${recipes[cur].ing.length} ready`});
-$('#rvSteps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;if(done.has(k))done.delete(k);else done.add(k);renderRecipe();const nb=$(`#rvSteps button[data-k="${k}"]`);if(nb)nb.focus();if(done.size===recipes[cur].steps.length)toast('Every step done. Time to eat.')});
-$('#rvPrev').addEventListener('click',()=>openRecipe(cur-1));
-$('#rvNext').addEventListener('click',()=>openRecipe(cur+1));
-$('#rvClose').addEventListener('click',()=>rv.close?rv.close():rv.removeAttribute('open'));
-rv.addEventListener('click',e=>{if(e.target===rv)rv.close()});
-
 /* ---------- kitchen photos and clips ---------- */
 const photos=[
  {f:'cheese-board.jpg',w:1200,h:800,k:'Savoury',big:1,t:'Whipped cheese board',d:'Four whipped rounds, topped with tomato and basil, jalapeño and crispy onion, pomegranate and mint, and chilli flakes with honey. Served with jalapeño rosemary focaccia, tortilla chips and cucumber.'},
  {v:'cake-graded.mp4',k:'Sweet',tall:1,t:'Moss cake',d:'A round cake piped with a green buttercream spiral, pink lines, tiny yellow flowers and a purple shell border.'},
- {f:'nut-cookies.jpg',w:960,h:820,k:'Sweet',t:'Chocolate nut cookies',d:'Thick cookies with pools of dark chocolate and chopped nuts, fresh off the tray.',r:'Chocolate nuts cookie'},
- {f:'strawberry-shortcake.jpg',w:1200,h:850,k:'Sweet',t:'Chocolate strawberry shortcake',d:'Two chocolate sponge layers with soft whipped cream and rows of sliced strawberries.',r:'Chocolate strawberry shortcake'},
+ {f:'nut-cookies.jpg',w:960,h:820,k:'Sweet',t:'Chocolate nut cookies',d:'Thick cookies with pools of dark chocolate and chopped nuts, fresh off the tray.'},
+ {f:'strawberry-shortcake.jpg',w:1200,h:850,k:'Sweet',t:'Chocolate strawberry shortcake',d:'Two chocolate sponge layers with soft whipped cream and rows of sliced strawberries.'},
  {v:'dip-slow.mp4',k:'Savoury',sq:1,t:'Garlic and herb whipped cheese',d:'Cream cheese whipped with dried parsley, then garlic cloves in olive oil folded through.'},
- {f:'cheese-toast.jpg',w:1200,h:984,k:'Savoury',t:'Open toast with cream cheese dip',d:'A thick slice of bread spread with our garlic and herb cream cheese dip, red pepper, basil, toasted hazelnuts and a drizzle of honey.',r:'Open toasts'},
+ {f:'cheese-toast.jpg',w:1200,h:984,k:'Savoury',t:'Open toast with cream cheese dip',d:'A thick slice of bread spread with our garlic and herb cream cheese dip, red pepper, basil, toasted hazelnuts and a drizzle of honey.'},
  {f:'berry-chocolate.jpg',w:1200,h:712,k:'Sweet',t:'Chocolate berry bake',d:'A chocolate bake under a glossy chocolate layer, piled with strawberries, blueberries and mulberries.'},
  {f:'whipped-honey.jpg',w:1200,h:800,k:'Savoury',t:'Honey-drizzled whipped cheese',d:'Smooth whipped cheese with ribbons of honey and toasted, spiced crumbs.'},
- {f:'hummus-plate.jpg',w:960,h:900,k:'Savoury',t:'Pumpkin hummus salad',d:'Smooth hummus with crispy chickpeas and toasted seeds, roasted pumpkin wedges and a lettuce and orange salad.',r:'Pumpkin hummus salad'},
+ {f:'hummus-plate.jpg',w:960,h:900,k:'Savoury',t:'Pumpkin hummus salad',d:'Smooth hummus with crispy chickpeas and toasted seeds, roasted pumpkin wedges and a lettuce and orange salad.'},
  {f:'strawberry-cup.jpg',w:800,h:650,k:'Sweet',t:'Strawberry cream cup',d:'Soft pink cream with sliced fresh strawberries.'},
  {f:'beetroot-hummus.jpg',w:900,h:1600,k:'Savoury',pos:'50% 33%',t:'Beetroot hummus',d:'Bright beetroot hummus swirled across the plate, finished with za\'atar oil, sesame and crispy golden garlic.'}
 ];
@@ -1524,19 +1013,18 @@ const renderPhotos=()=>{
  shown=photos.filter(p=>pf==='all'||p.k===pf);
  $('#photos').innerHTML=shown.map((p,i)=>{const cls=pf==='all'?(p.big?' big':p.tall?' tall':p.sq?' sq':''):(p.v?(p.sq?' sq':' tall'):'');
   const media=p.v?`<video src="videos/${p.v}#t=0.1" muted loop playsinline${calm?'':' autoplay'} preload="metadata" aria-hidden="true"></video><span class="clip">${playSvg}Clip</span>`:`<img src="photos/${esc(p.f)}" width="${p.w}" height="${p.h}" alt="${esc(p.t)}"${p.pos?` style="object-position:${p.pos}"`:''}${i>2?' loading="lazy"':''}>`;
-  return `<button class="ph${cls}" data-i="${i}" aria-label="${esc(p.t)}${p.v?', video clip':''}">${media}<span class="cap"><b>${esc(p.t)}</b><span>${p.k}${p.r?' · recipe inside':''}</span></span></button>`}).join('');
+  return `<button class="ph${cls}" data-i="${i}" aria-label="${esc(p.t)}${p.v?', video clip':''}">${media}<span class="cap"><b>${esc(p.t)}</b><span>${p.k}</span></span></button>`}).join('');
  if(vio)$$('#photos video').forEach(v=>vio.observe(v));
 };
 const lb=$('#lb');
 const showItem=i=>{pcur=(i+shown.length)%shown.length;const p=shown[pcur];
  $('#lbMedia').innerHTML=p.v?`<video src="videos/${p.v}" muted loop playsinline controls${calm?'':' autoplay'} aria-label="${esc(p.t)}"></video>`:`<img src="photos/${esc(p.f)}" alt="${esc(p.t)}: ${esc(p.d)}">`;
- $('#lbTitle').textContent=p.t;$('#lbText').textContent=p.d;const rb=$('#lbRec');rb.hidden=!p.r;rb.dataset.r=p.r||''};
+ $('#lbTitle').textContent=p.t;$('#lbText').textContent=p.d};
 const closeLb=()=>{$('#lbMedia').innerHTML='';if(lb.close)lb.close();else lb.removeAttribute('open')};
 $('#photos').addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)return;showItem(+b.dataset.i);if(lb.showModal){try{lb.showModal()}catch(err){lb.setAttribute('open','')}}else lb.setAttribute('open','')});
 $('#lbPrev').addEventListener('click',()=>showItem(pcur-1));
 $('#lbNext').addEventListener('click',()=>showItem(pcur+1));
 $('#lbClose').addEventListener('click',closeLb);
-$('#lbRec').addEventListener('click',e=>{const n=e.currentTarget.dataset.r;closeLb();window.nbOpenRecipe(n)});
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 lb.addEventListener('close',()=>{$('#lbMedia').innerHTML=''});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showItem(pcur-1);if(e.key==='ArrowRight')showItem(pcur+1)});
@@ -1571,8 +1059,8 @@ const renderQ=()=>{
   body.innerHTML=`<div class="dots">${qs.map((_,i)=>`<i class="${i<=qi?'on':''}"></i>`).join('')}</div><h3 style="margin-top:16px">${q.q}</h3><div class="qopts">${q.o.map(([t,c])=>`<button data-c="${c}">${t}</button>`).join('')}</div>`;
  }else{
   const top=Object.keys(score).sort((a,b)=>score[b]-score[a])[0],r=res[top],rec=recipes.find(x=>x.name===r.n);
-  body.innerHTML=`<div class="qres"><div class="rtop">${rec?picFor(rec,false):''}</div><div><h3>You're ${/^[aeiou]/i.test(r.n)?'an':'a'} ${esc(r.n.toLowerCase())}</h3><p style="margin:0;color:var(--muted)">${r.t}</p></div></div><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="go" id="qfind">Open the recipe</button><button class="ghost" id="qre">Try again</button></div>`;
-  $('#qfind').addEventListener('click',()=>window.nbOpenRecipe(r.n));
+  body.innerHTML=`<div class="qres"><div class="rtop">${rec?picFor(rec,false):''}</div><div><h3>You're ${/^[aeiou]/i.test(r.n)?'an':'a'} ${esc(r.n.toLowerCase())}</h3><p style="margin:0;color:var(--muted)">${r.t}</p></div></div><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="go" id="qfind">Find it on our menu</button><button class="ghost" id="qre">Try again</button></div>`;
+  $('#qfind').addEventListener('click',()=>showDish(r.n));
   $('#qre').addEventListener('click',()=>{qi=0;score={};renderQ()});
  }
 };
