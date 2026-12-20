@@ -9,7 +9,7 @@
 <meta property="og:title" content="Tashi on a roll">
 <meta property="og:description" content="Fresh pasta, baked goodies and breads from two friends' kitchen.">
 <link rel="icon" href="brand/logo.svg" type="image/svg+xml">
-<meta name="claude:search" content="Tashi on a roll, a showcase site for two friends who cook together: fresh pasta, baked goodies and breads. A dark green, realistic deep-sea theme runs down the whole page with giant kelp, rocks, anemones, sea fans, jellyfish, a sea turtle, a manta ray, marine snow and a school of fish that scatters from the cursor, plus a depth gauge as you dive down the page. Real kitchen photos and clips, a menu of eleven dishes we make, a whipped cheese topping game, a pearl hunt, a dough game and a quiz.">
+<meta name="claude:search" content="Tashi on a roll, a showcase site for two friends who cook together: fresh pasta, baked goodies and breads. A dark green, realistic deep-sea theme runs down the whole page with giant kelp, rocks, anemones, sea fans, jellyfish, a sea turtle, a manta ray, marine snow and a school of fish that scatters from the cursor, plus a depth gauge as you dive down the page. Real kitchen photos and clips, a menu of ten dishes we make, a whipped cheese topping game, a pearl hunt, a dough game and a quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -109,12 +109,22 @@ h1 em{font-style:italic;font-weight:500}
 .ledge{position:absolute;left:0;bottom:-2px;width:100%;height:clamp(60px,7vw,96px);z-index:1;pointer-events:none}
 @media(max-width:760px){.reef{opacity:.4;height:min(70%,560px)}}
 .critter{position:absolute;z-index:1;pointer-events:none}
-.jelly{width:clamp(64px,7vw,104px);animation:jdrift 16s ease-in-out infinite alternate}
-.jelly.j2{animation-duration:21s;animation-delay:-7s}
-@keyframes jdrift{from{transform:translateY(40px)}to{transform:translateY(-140px)}}
-.jelly .bell{transform-box:fill-box;transform-origin:50% 10%;animation:jpulse 2.8s ease-in-out infinite}
-@keyframes jpulse{45%{transform:scale(1.07,.9)}}
-.jelly .tents{transform-box:fill-box;transform-origin:50% 0;animation:sway2 5s ease-in-out infinite alternate}
+/* jellyfish you can boop: they swim freely around the menu (moved by script) */
+.jf{position:absolute;left:0;top:0;z-index:3;display:block;width:clamp(64px,7vw,104px);min-height:0;padding:0;border-radius:14px;background:none;pointer-events:none;transform-origin:50% 17%;transition:none;-webkit-tap-highlight-color:transparent}
+.jf.m{width:clamp(54px,5.6vw,84px)}
+.jf.s{width:clamp(46px,4.4vw,64px)}
+.jf:focus-visible{outline:2px solid var(--gold2);outline-offset:6px}
+.jjet{display:block;transform-origin:50% 18%}
+.jf svg{display:block;width:100%;height:auto;overflow:visible}
+.jf .hit{pointer-events:auto;cursor:pointer}
+.jf .bell{transform-box:fill-box;transform-origin:50% 10%}
+.jf .gc{opacity:0;transition:opacity .6s ease}
+.jf[data-c="1"]{--jc:#62e6c8}.jf[data-c="2"]{--jc:#ff9ecf}.jf[data-c="3"]{--jc:#ffd36e}.jf[data-c="4"]{--jc:#b9a4ff}
+.jf[data-c="1"] .g1,.jf[data-c="2"] .g2,.jf[data-c="3"] .g3,.jf[data-c="4"] .g4{opacity:1}
+@media(hover:hover){.jf:not([data-c]):hover .g0{opacity:1}}
+.jf.dance .jjet{animation:jdance 1.8s both}
+@keyframes jdance{20%{transform:translateY(-12px) rotate(-14deg)}40%{transform:translateY(-26px) rotate(12deg)}60%{transform:translateY(-16px) rotate(-9deg)}80%{transform:translateY(-5px) rotate(5deg)}100%{transform:none}}
+.jring{position:absolute;left:50%;top:17%;width:130%;aspect-ratio:1;margin:-65% 0 0 -65%;border-radius:50%;border:2px solid var(--jc,#eaf4ff);box-shadow:0 0 18px var(--jc,#eaf4ff),inset 0 0 14px var(--jc,#eaf4ff);opacity:0;pointer-events:none;animation:jring 1s ease-out forwards}@keyframes jring{0%{opacity:.9;transform:scale(.25)}100%{opacity:0;transform:scale(1.7)}}
 .turtle{width:clamp(150px,17vw,240px);left:0;animation:swimx 52s linear infinite}
 @keyframes swimx{from{transform:translateX(-30vw)}to{transform:translateX(125vw)}}
 .turtle .flip{transform-box:fill-box;animation:flap 3.2s ease-in-out infinite alternate}
@@ -413,7 +423,7 @@ footer p{color:var(--muted)}
    <img src="brand/logo.svg" width="38" height="38" alt="">
    <span>Tashi <em>on a roll</em></span></a>
   <div class="links">
-   <a href="#kitchen">Our kitchen</a><a href="#recipes">Menu</a><a href="#builder">Make your own</a><a href="#story">Our story</a><a href="#play">Play</a>
+   <a href="#kitchen">Our kitchen</a><a href="#recipes">Menu</a><a href="#story">Our story</a><a href="#builder">Make your own</a><a href="#play">Play</a>
   </div>
   <button id="pchip" aria-label="Pearls found, tap for a hint"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="url(#pg)"/><ellipse cx="15" cy="14" rx="5" ry="3.4" fill="#fff" opacity=".9"/></svg><span id="pcount" aria-live="polite">0/5</span></button>
  </div>
@@ -455,7 +465,7 @@ footer p{color:var(--muted)}
    </div>
    <ul class="stats">
     <li><b id="sPhotos">17</b>photos and clips from our kitchen</li>
-    <li><b id="sRec">11</b>dishes on our menu</li>
+    <li><b id="sRec">10</b>dishes on our menu</li>
     <li><b>5</b>pearls hidden down the page</li>
    </ul>
    <p class="hint">Tap the water for bubbles, and try the oyster on the rocks.</p>
@@ -480,11 +490,14 @@ footer p{color:var(--muted)}
 </section>
 
 <section class="band recipes" id="recipes" data-reef="r">
- <svg class="critter jelly" style="left:4%;top:18%" viewBox="0 0 120 230" aria-hidden="true"></svg>
- <svg class="critter jelly j2" style="right:20%;top:6%;width:clamp(44px,4.6vw,70px)" viewBox="0 0 120 230" aria-hidden="true"></svg>
+ <button class="jf" aria-label="A jellyfish. Tap it to make it glow"><span class="jjet"><svg viewBox="0 0 120 230" aria-hidden="true"></svg></span></button>
+ <button class="jf s" aria-label="A little jellyfish. Tap it to make it glow"><span class="jjet"><svg viewBox="0 0 120 230" aria-hidden="true"></svg></span></button>
+ <button class="jf m" aria-label="A jellyfish. Tap it to make it glow"><span class="jjet"><svg viewBox="0 0 120 230" aria-hidden="true"></svg></span></button>
+ <button class="jf m" aria-label="A jellyfish. Tap it to make it glow"><span class="jjet"><svg viewBox="0 0 120 230" aria-hidden="true"></svg></span></button>
+ <button class="jf s" aria-label="A little jellyfish. Tap it to make it glow"><span class="jjet"><svg viewBox="0 0 120 230" aria-hidden="true"></svg></span></button>
  <div class="wrap">
   <div class="head rise">
-   <div><span class="depth" data-depth></span><h2>Our menu</h2><p class="lead">Eleven things we cook again and again.</p></div>
+   <div><span class="depth" data-depth></span><h2>Our menu</h2><p class="lead">Ten things we cook again and again.</p></div>
   </div>
   <div class="rtools rise">
    <div class="tabs" id="rTabs" role="group" aria-label="Filter dishes">
@@ -496,6 +509,26 @@ footer p{color:var(--muted)}
   <div id="rgrid" class="rise"></div>
  </div>
  <button class="pearl" data-pearl="3" aria-label="A pearl" style="right:2.5%;top:46%"></button>
+</section>
+
+<section class="band story" id="story" data-reef="l">
+ <svg class="critter turtle" style="top:9%" viewBox="0 0 240 160" aria-hidden="true"></svg>
+ <div class="wrap">
+ <div class="story-top">
+  <div class="rise">
+   <span class="depth" data-depth></span>
+   <h2>Two friends, one very floury kitchen</h2>
+   <p class="lead">Tashi on a roll is where we show off what we make together. One of us rolls the dough, the other tastes the sauce, and somehow there is always flour on the ceiling.</p>
+   <p class="lead">We love the classics, and we love making them our own.</p>
+  </div>
+  <figure class="friends rise"><img src="art/two-friends.png" width="1200" height="651" alt="A drawing of the two of us in chef hats, decorating a strawberry cake together" loading="lazy"></figure>
+ </div>
+  <ol class="steps rise">
+   <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38V12a4 4 0 0 1 4-4h20v30H14a4 4 0 0 0-4 4"/><path d="M10 42a4 4 0 0 1 4-4h20v4Z"/><path d="M18 16h10M18 22h8"/></svg><b>We dream it up</b><span>A craving, a memory, a strange idea at midnight.</span></li>
+   <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h18c0 7-4 12-9 12s-9-5-9-12Z"/><path d="M26 22h18c0 7-4 12-9 12s-9-5-9-12Z"/><path d="M35 18c0-4 3-7 7-7 0 4-3 7-7 7Z"/><path d="M8 40h32"/></svg><b>We make it, then make it again</b><span>Tweaking and tasting until it is just right.</span></li>
+   <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="13" width="38" height="27" rx="5"/><path d="M17 13l3-5h8l3 5"/><circle cx="24" cy="26" r="7"/></svg><b>We share it here</b><span>Photos and clips, for anyone who loves good food.</span></li>
+  </ol>
+ </div>
 </section>
 
 <section class="band builder" id="builder" data-reef="lr">
@@ -652,26 +685,6 @@ footer p{color:var(--muted)}
 </section>
 
 
-<section class="band story" id="story" data-reef="l">
- <svg class="critter turtle" style="top:9%" viewBox="0 0 240 160" aria-hidden="true"></svg>
- <div class="wrap">
- <div class="story-top">
-  <div class="rise">
-   <span class="depth" data-depth></span>
-   <h2>Two friends, one very floury kitchen</h2>
-   <p class="lead">Tashi on a roll is where we show off what we make together. One of us rolls the dough, the other tastes the sauce, and somehow there is always flour on the ceiling.</p>
-   <p class="lead">We love the classics, and we love making them our own.</p>
-  </div>
-  <figure class="friends rise"><img src="art/two-friends.png" width="1200" height="651" alt="A drawing of the two of us in chef hats, decorating a strawberry cake together" loading="lazy"></figure>
- </div>
-  <ol class="steps rise">
-   <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38V12a4 4 0 0 1 4-4h20v30H14a4 4 0 0 0-4 4"/><path d="M10 42a4 4 0 0 1 4-4h20v4Z"/><path d="M18 16h10M18 22h8"/></svg><b>We dream it up</b><span>A craving, a memory, a strange idea at midnight.</span></li>
-   <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h18c0 7-4 12-9 12s-9-5-9-12Z"/><path d="M26 22h18c0 7-4 12-9 12s-9-5-9-12Z"/><path d="M35 18c0-4 3-7 7-7 0 4-3 7-7 7Z"/><path d="M8 40h32"/></svg><b>We make it, then make it again</b><span>Tweaking and tasting until it is just right.</span></li>
-   <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="13" width="38" height="27" rx="5"/><path d="M17 13l3-5h8l3 5"/><circle cx="24" cy="26" r="7"/></svg><b>We share it here</b><span>Photos and clips, for anyone who loves good food.</span></li>
-  </ol>
- </div>
-</section>
-
 <section class="band play" id="play" data-reef="lr">
  <svg class="critter manta" style="top:4%" viewBox="0 0 300 170" aria-hidden="true"></svg>
  <div class="wrap">
@@ -711,7 +724,7 @@ footer p{color:var(--muted)}
 <footer class="band" data-reef="r" style="padding-block:clamp(72px,8vw,110px) 48px">
  <div class="wrap">
   <div><div class="logo"><img src="brand/logo.svg" width="38" height="38" alt=""><span>Tashi <em>on a roll</em></span></div><p style="margin:.5em 0 0">The pasta, bakes and breads we make together.</p><p style="margin:.3em 0 0;font-size:15px" id="fpearls">Pearls found: 0 of 5</p></div>
-  <nav aria-label="Footer"><a href="#kitchen">Our kitchen</a><a href="#recipes">Menu</a><a href="#builder">Make your own</a><a href="#story">Our story</a><a href="#play">Play</a><a href="#top">Back to the surface</a></nav>
+  <nav aria-label="Footer"><a href="#kitchen">Our kitchen</a><a href="#recipes">Menu</a><a href="#story">Our story</a><a href="#builder">Make your own</a><a href="#play">Play</a><a href="#top">Back to the surface</a></nav>
  </div>
 </footer>
 
@@ -731,7 +744,6 @@ const RECIPES=[
  {"id":"greek-pasta-salad","name":"Greek pasta salad","cat":"Savoury","blurb":"Short pasta with crisp cucumber, sweet tomatoes, olives and feta in a zesty lemon and oregano dressing."},
  {"id":"chocolate-nuts-cookie","name":"Chocolate nuts cookie","cat":"Sweet","blurb":"Chewy, golden cookies packed with dark chocolate chunks and plenty of toasted hazelnuts and mixed nuts."},
  {"id":"strawberry-tiramisu","name":"Strawberry tiramisu","cat":"Sweet","blurb":"Strawberry-soaked sponge fingers layered with vanilla mascarpone cream and fresh berries, chilled until set."},
- {"id":"cream-cheese-wontons","name":"Cream cheese wontons","cat":"Savoury","blurb":"Crisp golden wontons with a creamy garlic and spring onion filling, served with a sweet chilli dip."},
  {"id":"chocolate-strawberry-shortcake","name":"Chocolate strawberry shortcake","cat":"Sweet","blurb":"Soft chocolate sponge layered with vanilla whipped cream and plenty of fresh, juicy strawberries."},
  {"id":"focaccia","name":"Focaccia","cat":"Savoury","blurb":"Airy, golden olive-oil focaccia, dimpled and topped with rosemary, flaky salt and optional jalapeño."},
  {"id":"open-toasts","name":"Open toasts","cat":"Savoury","blurb":"Thick golden toast spread with our garlic and herb whipped cream cheese dip, topped with red pepper, basil, toasted hazelnuts and honey."},
@@ -791,6 +803,29 @@ const urchin=(x,y,r)=>{let s=`<circle cx="${x}" cy="${y}" r="${r}" fill="#1a1420
 const starfish=(x,y,r,col,rot)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.42:r;d+=(i?'L':'M')+f1(x+Math.cos(a)*rr)+' '+f1(y+Math.sin(a)*rr)}return `<g transform="rotate(${rot} ${x} ${y})"><path d="${d}Z" fill="${col}" stroke="${col}" stroke-width="${f1(r*.28)}" stroke-linejoin="round"/><g fill="#f3c9a8" opacity=".5"><circle cx="${x}" cy="${f1(y-r*.4)}" r="1.4"/><circle cx="${f1(x+r*.35)}" cy="${f1(y-r*.1)}" r="1.4"/><circle cx="${f1(x-r*.35)}" cy="${f1(y-r*.1)}" r="1.4"/><circle cx="${x}" cy="${y}" r="1.6"/></g></g>`};
 const sponge=(x,y,s,col)=>`<g fill="${col}"><rect x="${x}" y="${f1(y-34*s)}" width="${f1(11*s)}" height="${f1(34*s)}" rx="${f1(5*s)}"/><rect x="${f1(x+13*s)}" y="${f1(y-48*s)}" width="${f1(12*s)}" height="${f1(48*s)}" rx="${f1(6*s)}"/><rect x="${f1(x+27*s)}" y="${f1(y-26*s)}" width="${f1(10*s)}" height="${f1(26*s)}" rx="${f1(5*s)}"/></g><g fill="#00000055"><ellipse cx="${f1(x+5.5*s)}" cy="${f1(y-32*s)}" rx="${f1(3.5*s)}" ry="${f1(1.8*s)}"/><ellipse cx="${f1(x+19*s)}" cy="${f1(y-46*s)}" rx="${f1(4*s)}" ry="${f1(2*s)}"/><ellipse cx="${f1(x+32*s)}" cy="${f1(y-24*s)}" rx="${f1(3.4*s)}" ry="${f1(1.7*s)}"/></g>`;
 
+/* branching coral, a brain coral dome, a cluster of tube sponges and a bubble coral */
+const coral=(R,x,y,s,c1,c2)=>{const br=(x0,y0,len,ang,dep,w)=>{if(!dep)return `<circle cx="${f1(x0)}" cy="${f1(y0)}" r="${f1(w*.8)}" fill="${c2}"/>`;const a=ang*Math.PI/180,ex=x0+Math.cos(a)*len,ey=y0+Math.sin(a)*len;return `<path d="M${f1(x0)} ${f1(y0)}Q${f1((x0+ex)/2+(R()-.5)*len*.3)} ${f1((y0+ey)/2)} ${f1(ex)} ${f1(ey)}" stroke="${c1}" stroke-width="${f1(w)}"/>`+br(ex,ey,len*.78,ang-18-R()*18,dep-1,w*.78)+(R()<.85?br(ex,ey,len*.72,ang+16+R()*20,dep-1,w*.78):'')};return `<g fill="none" stroke-linecap="round">${br(x,y,26*s,-90+(R()-.5)*16,4,7*s)}</g>`};
+const brain=(R,x,y,r,col,gr)=>{let s=`<path d="M${f1(x-r)} ${f1(y)}A${f1(r)} ${f1(r*.78)} 0 0 1 ${f1(x+r)} ${f1(y)}Z" fill="${col}"/>`;for(let i=0;i<5;i++){const yy=y-r*.12-i*r*.14,ww=r*(.9-i*.16);let d=`M${f1(x-ww)} ${f1(yy)}`;for(let k=1;k<=6;k++)d+=`q${f1(ww/6)} ${f1((k%2?-1:1)*r*.07)} ${f1(ww/3)} 0`;s+=`<path d="${d}" stroke="${gr}" stroke-width="${f1(Math.max(1,r*.05))}" fill="none" opacity=".75"/>`}return s};
+const tubes=(R,x,y,s,col,rim)=>{let g='';const n=3+(R()*2|0);for(let i=0;i<n;i++){const w=(9+R()*4)*s,h=(22+R()*30)*s,xx=x+i*w*1.05+(R()-.5)*3,lean=(R()-.5)*10;g+=`<g transform="rotate(${f1(lean)} ${f1(xx+w/2)} ${f1(y)})"><rect x="${f1(xx)}" y="${f1(y-h)}" width="${f1(w)}" height="${f1(h+4)}" rx="${f1(w/2)}" fill="${col}"/><ellipse cx="${f1(xx+w/2)}" cy="${f1(y-h+w*.32)}" rx="${f1(w*.34)}" ry="${f1(w*.16)}" fill="${rim}"/></g>`}return g};
+const bcoral=(R,x,y,s,c1,c2)=>{let g='';for(let i=0;i<10;i++){const a=Math.PI+R()*Math.PI,d=R()*14*s,r=(3+R()*3.5)*s;g+=`<circle cx="${f1(x+Math.cos(a)*d*1.5)}" cy="${f1(y+Math.sin(a)*d-r*.6)}" r="${f1(r)}" fill="${i%3?c1:c2}"/>`}return g};
+/* green plants in different shapes: ruffled sea lettuce, feathery fern algae, sea grapes, fan algae, ribbon grass and coin-chain halimeda */
+const GP=[['#5d7a34','#4f6b2e','#6b8a3c','#34481f'],['#3f6a3a','#4c7040','#5a7a44','#263d25'],['#2f5a48','#3a6a55','#46766a','#1d3a30']];
+const leaf=(x,y,ang,L,W,ruf,c1,c2)=>{const ra=ang*Math.PI/180,ux=Math.cos(ra),uy=Math.sin(ra),nx=-uy,ny=ux,n=8,Lp=[],Rp=[];for(let j=1;j<n;j++){const t=j/n,w=W*Math.pow(Math.sin(Math.PI*t),.8)*(1+(j%2?ruf:-ruf)),px=x+ux*L*t,py=y+uy*L*t;Lp.push([px+nx*w,py+ny*w]);Rp.push([px-nx*w,py-ny*w])}const tip=[x+ux*L,y+uy*L],P=[[x,y],...Lp,tip,...Rp.reverse(),[x,y]];let d=`M${f1(x)} ${f1(y)}`;for(let i=0;i<P.length-1;i++)d+=`Q${f1(P[i][0])} ${f1(P[i][1])} ${f1((P[i][0]+P[i+1][0])/2)} ${f1((P[i][1]+P[i+1][1])/2)}`;return `<path d="${d}Z" fill="${c1}"/><path d="M${f1(x)} ${f1(y)}L${f1(tip[0])} ${f1(tip[1])}" stroke="${c2}" stroke-width="1" opacity=".55"/>`};
+const lettuce=(R,x,y,s,c1,c2)=>{let g='';const n=4+(R()*3|0);for(let i=0;i<n;i++)g+=leaf(x+(R()-.5)*6*s,y,-90+(i-(n-1)/2)*24+(R()-.5)*10,(30+R()*24)*s,(11+R()*6)*s,.22,c1,c2);return `<g class="sway s2" style="animation-delay:-${f1(R()*4)}s">${g}</g>`};
+const fern=(R,x,y,h,c1,c2)=>{const ph=R()*6,amp=5+R()*6,n=Math.max(4,Math.round(h/8));let st=`M${f1(x)} ${f1(y)}`,lf='';for(let i=1;i<=n;i++){const t=i/n,px=x+Math.sin(t*2.4+ph)*amp*t,py=y-h*t,L=(1-t*.6)*h*.17+3;st+=`L${f1(px)} ${f1(py)}`;if(i<n)lf+=`M${f1(px)} ${f1(py)}q${f1(-L*.6)} ${f1(-L*.2)} ${f1(-L)} ${f1(-L*.6)}M${f1(px)} ${f1(py)}q${f1(L*.6)} ${f1(-L*.2)} ${f1(L)} ${f1(-L*.6)}`}return `<g class="sway s2" style="animation-delay:-${f1(R()*4)}s" fill="none" stroke-linecap="round"><path d="${st}" stroke="${c2}" stroke-width="1.8"/><path d="${lf}" stroke="${c1}" stroke-width="2.4"/></g>`};
+const grapes=(R,x,y,h,c1,c2)=>{let g='';const n=3+(R()*2|0);for(let s=0;s<n;s++){const bx=x+s*9+(R()-.5)*4,hh=h*(.6+R()*.5),lean=(R()-.5)*14;g+=`<path d="M${f1(bx)} ${f1(y)}q${f1(lean/2)} ${f1(-hh/2)} ${f1(lean)} ${f1(-hh)}" stroke="${c2}" stroke-width="1.4" fill="none"/>`;for(let t=.25;t<=1.001;t+=.11){const px=bx+lean*t*t,py=y-hh*t;g+=`<circle cx="${f1(px-2.6)}" cy="${f1(py+(R()-.5)*2)}" r="${f1(1.8+R()*1.1)}" fill="${c1}"/><circle cx="${f1(px+2.6)}" cy="${f1(py+(R()-.5)*2)}" r="${f1(1.8+R()*1.1)}" fill="${c1}"/>`}g+=`<circle cx="${f1(bx+lean)}" cy="${f1(y-hh)}" r="2.8" fill="${c1}"/>`}return g};
+const padina=(R,x,y,s,c1,c2)=>{let g='';for(let i=0;i<3;i++){const cx=x+(i-1)*16*s+(R()-.5)*6*s,h=(14+R()*12)*s,r=(11+R()*6)*s,top=y-h;g+=`<path d="M${f1(cx)} ${f1(y)}L${f1(cx)} ${f1(top+r*.4)}" stroke="${c2}" stroke-width="${f1(1.6*s+.4)}"/><path d="M${f1(cx)} ${f1(top+r*.5)}L${f1(cx-r)} ${f1(top)}A${f1(r)} ${f1(r*.55)} 0 0 1 ${f1(cx+r)} ${f1(top)}Z" fill="${c1}"/><path d="M${f1(cx-r*.7)} ${f1(top-r*.1)}A${f1(r*.7)} ${f1(r*.36)} 0 0 1 ${f1(cx+r*.7)} ${f1(top-r*.1)}M${f1(cx-r*.4)} ${f1(top+r*.14)}A${f1(r*.4)} ${f1(r*.2)} 0 0 1 ${f1(cx+r*.4)} ${f1(top+r*.14)}" stroke="${c2}" stroke-width="1" fill="none" opacity=".6"/>`}return g};
+const ribbons=(R,x,y,h,cols)=>{let g='';for(let i=0;i<5;i++){const bx=x+i*5+(R()-.5)*3,hh=h*(.6+R()*.5),bend=(R()-.5)*30,w=3+R()*2;g+=`<path d="M${f1(bx-w/2)} ${f1(y)}Q${f1(bx+bend*.4)} ${f1(y-hh*.55)} ${f1(bx+bend)} ${f1(y-hh)}Q${f1(bx+bend*.4+w)} ${f1(y-hh*.55)} ${f1(bx+w/2)} ${f1(y)}Z" fill="${cols[i%cols.length]}"/>`}return `<g class="sway" style="animation-duration:${f1(6+R()*4)}s;animation-delay:-${f1(R()*6)}s">${g}</g>`};
+const halimeda=(R,x,y,s,c1,c2)=>{let g='';const seg=(px,py,ang,dep)=>{if(dep<=0)return;const a=ang*Math.PI/180,r=5.5*s,nx=px+Math.cos(a)*r*1.5,ny=py+Math.sin(a)*r*1.5;g+=`<ellipse cx="${f1(nx)}" cy="${f1(ny)}" rx="${f1(r)}" ry="${f1(r*.72)}" transform="rotate(${f1(ang+90)} ${f1(nx)} ${f1(ny)})" fill="${dep%2?c1:c2}"/>`;seg(nx,ny,ang+(R()-.5)*24,dep-1);if(dep>2&&R()<.3)seg(nx,ny,ang+(R()<.5?-35:35),dep-2)};seg(x,y,-90,6);seg(x,y,-122,4);seg(x,y,-58,4);return g};
+/* coral colours from the shallows (warm pinks and oranges) to the deep (violets, teals) */
+const PAL=[
+ {coral:[['#f07a6a','#ffc1a8'],['#f39a52','#ffd8a0']],tube:[['#e9c046','#7a5a10'],['#f0a24a','#7a4010']],brain:['#d9a25a','#8a5a2a'],anem:[['#ff8fb1','#d2557a'],['#ffb36b','#d97a3a']],bub:['#c98fe0','#f2c6ff'],fan:'#d65a6a',star:'#e0703e'},
+ {coral:[['#e2697e','#ffb0c0'],['#f08a6a','#ffd0b0']],tube:[['#9a68c9','#4a2a6a'],['#e9c046','#7a5a10']],brain:['#c9925a','#7a502a'],anem:[['#ffa0c8','#b0558a'],['#b48ae6','#6a4aa0']],bub:['#7fd3c9','#d0fff6'],fan:'#c45b8f',star:'#d8643a'},
+ {coral:[['#c45b8f','#ffb0d8'],['#e2697e','#ffc0c8']],tube:[['#c77dd6','#5a2a6a'],['#5fc3c9','#1a5a6a']],brain:['#b08a62','#5a4a3a'],anem:[['#b48ae6','#6a4aa0'],['#8fe0d0','#3f8a80']],bub:['#9fe8ff','#e0faff'],fan:'#9a68c9',star:'#c45e46'},
+ {coral:[['#a06ad6','#e0c8ff'],['#5f8fd6','#c0d8ff']],tube:[['#5fc3c9','#1a5a6a'],['#8a7ad6','#2a3a7a']],brain:['#7a8a9a','#3a5060'],anem:[['#8fe0d0','#3f8a80'],['#c49ae6','#5a4a90']],bub:['#9fe8ff','#e0faff'],fan:'#7a6ad6',star:'#a45a5a'},
+ {coral:[['#7a7ae0','#d8d8ff'],['#4fb8c9','#c8f4ff']],tube:[['#4fb8c9','#13505a'],['#9a7ad6','#3a2a7a']],brain:['#5a8a8a','#2a4a4a'],anem:[['#7ff0d8','#2f8a78'],['#b48ae6','#4a3a80']],bub:['#a8f0ff','#e8fcff'],fan:'#5a7ad6',star:'#8a5a6a'}
+];
+
 /* hero */
 {
  const R=rngOf(7);
@@ -809,6 +844,8 @@ const sponge=(x,y,s,col)=>`<g fill="${col}"><rect x="${x}" y="${f1(y-34*s)}" wid
  fr+=fan(R,1388,790,1.5,'#9a4b55')+fan(R,1052,800,1.05,'#a8604f');
  fr+=sponge(1290,800,1.1,'#b58448')+anem(R,1236,784,1.15,'#d98b6a','#a8563f')+anem(R,1022,812,.9,'#e0b07a','#a3743f')+anem(R,1420,806,.8,'#d98b6a','#a8563f')+anem(R,212,854,1,'#cf8c6c','#99513c');
  fr+=urchin(1110,792,7)+urchin(300,862,6)+starfish(905,878,15,'#c96a3e',14)+starfish(116,880,11,'#b3583a',-20);
+  fr+=coral(R,44,850,1.25,'#f07a6a','#ffc1a8')+tubes(R,140,858,.9,'#e9c046','#7a5a10')+bcoral(R,250,876,1.1,'#c98fe0','#f2c6ff')+brain(R,836,880,18,'#d9a25a','#8a5a2a')+coral(R,962,868,1.1,'#f39a52','#ffd8a0');
+  fr+=fern(R,18,852,150,GP[0][0],GP[0][3])+ribbons(R,470,874,190,GP[0])+lettuce(R,566,872,1.35,GP[0][1],GP[0][3])+fern(R,646,874,130,GP[0][2],GP[0][3])+padina(R,724,876,1.15,GP[0][1],GP[0][3])+halimeda(R,776,876,1.15,GP[0][0],GP[0][2])+grapes(R,872,876,52,GP[0][2],GP[0][3])+ribbons(R,1010,874,150,GP[1]);
  $('#hFrontGen').innerHTML=fr;
  $('#hGrass').innerHTML=grass(R,-10,1450,904,['#1f3d2b','#2a4f33','#183326','#35603a'],16,54);
 }
@@ -816,15 +853,19 @@ const sponge=(x,y,s,col)=>`<g fill="${col}"><rect x="${x}" y="${f1(y-34*s)}" wid
 /* reef on every section */
 const bands=$$('.band[data-reef]');
 bands.forEach((sec,i)=>{
- const R=rngOf(40+i*13),k=i/Math.max(1,bands.length-1);
+ const R=rngOf(40+i*13),k=i/Math.max(1,bands.length-1),pal=PAL[Math.round(k*(PAL.length-1))],G=GP[k<.3?0:k<.7?1:2];
  const grad=k<.3?'kelpA':k<.7?'kelpB':'kelpC',stipe=k<.3?'#5a6b2c':k<.7?'#3c5530':'#24443a',bulb=k<.3?'#66723a':k<.7?'#4c6040':'#34574a';
- const c1=k<.3?'#d98b6a':k<.7?'#b07f6e':'#6f8f88',c2=k<.3?'#a8563f':k<.7?'#7d5a50':'#45625c',fanc=k<.3?'#9a4b55':k<.7?'#6e4a57':'#3f5a5a';
  const rk=k<.6?'url(#rockN)':'url(#rockD)',gc=k<.5?['#1f3d2b','#2a4f33','#35603a']:['#16302a','#1d3b33','#24473c'];
  const side=s=>{
   let g=rock(R,-10,880,230,80+R()*40,rk);
   const ko={grad,stipe,bulb,w:2.8,L:52,gap:36,amp:10};
   g+=kelp(R,46,872,520+R()*300,ko)+kelp(R,118,876,380+R()*280,ko)+(R()<.6?kelp(R,190,880,260+R()*200,ko):'');
-  g+=fan(R,226,868,.9+R()*.4,fanc)+anem(R,92,860,.9,c1,c2)+(R()<.5?sponge(150,874,.8,k<.5?'#a47a45':'#6a6a52'):urchin(160,872,6));
+  /* green plants of different shapes, in front of the kelp */
+  g+=ribbons(R,232,884,150+R()*90,G)+fern(R,150,874,110+R()*70,G[0],G[3]);
+  g+=fan(R,236,868,.9+R()*.4,pal.fan)+coral(R,178,872,1+R()*.3,...pal.coral[0])+coral(R,62,866,.8+R()*.3,...pal.coral[1]);
+  g+=lettuce(R,200,882,1,G[1],G[3])+tubes(R,108,880,.9,...pal.tube[R()<.5?0:1])+brain(R,214,886,22+R()*8,...pal.brain);
+  g+=halimeda(R,86,884,1,G[0],G[2])+grapes(R,6,886,48,G[2],G[3])+padina(R,270,886,.9,G[1],G[3]);
+  g+=anem(R,40,872,.9,...pal.anem[0])+anem(R,262,880,.75,...pal.anem[1])+bcoral(R,150,886,1,...pal.bub);
   g+=grass(R,0,300,900,gc,12,46);
   return `<svg class="reef ${s}" viewBox="0 0 300 900" preserveAspectRatio="xMinYMax meet" aria-hidden="true">${g}</svg>`;
  };
@@ -832,14 +873,107 @@ bands.forEach((sec,i)=>{
  if(d.includes('l'))sec.insertAdjacentHTML('afterbegin',side('l'));
  if(d.includes('r'))sec.insertAdjacentHTML('afterbegin',side('r'));
  let L=`<path d="M0 96V58Q120 40 240 54T480 50T720 60T960 46T1200 58T1440 50V96Z" fill="${rk}"/>`;
- for(let n=0;n<4;n++){const x=180+n*330+R()*120;L+=R()<.5?anem(R,x,58,.7,c1,c2):starfish(x,62,9,k<.5?'#b8603a':'#6f5a52',R()*60)}
+ /* along the seabed: about half colourful corals, half green plants */
+ for(let n=0;n<16;n++){const x=40+n*88+R()*44,t=R(),c=n%2;
+  L+=t<.1?anem(R,x,58,.7,...pal.anem[c]):t<.18?brain(R,x,64,13+R()*6,...pal.brain):t<.26?tubes(R,x-12,64,.65,...pal.tube[c]):t<.36?coral(R,x,62,.62,...pal.coral[c]):t<.42?bcoral(R,x,64,.7,...pal.bub):t<.48?starfish(x,64,9,pal.star,R()*60)
+   :t<.58?lettuce(R,x,64,.6,G[1],G[3]):t<.68?fern(R,x,64,34+R()*10,G[0],G[3]):t<.76?grapes(R,x-8,66,26,G[2],G[3]):t<.84?padina(R,x,66,.6,G[1],G[3]):t<.92?halimeda(R,x,66,.6,G[0],G[2]):ribbons(R,x-10,66,40+R()*12,G)}
  L+=grass(R,0,1440,98,gc,8,26);
  sec.insertAdjacentHTML('afterbegin',`<svg class="ledge" viewBox="0 0 1440 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${L}</svg>`);
 });
 
 /* creatures */
-const jellySvg=`<g class="bell"><path d="M8 62C8 22 36 4 60 4S112 22 112 62C102 67 94 60 86 65C78 69 70 62 60 66C50 62 42 69 34 65C26 60 18 67 8 62Z" fill="url(#jellyG)" stroke="#e8f0ff" stroke-opacity=".35"/><g fill="none" stroke="#f0d6ee" stroke-opacity=".55" stroke-width="2.2"><path d="M44 34a7 7 0 1 1 10 6"/><path d="M66 30a7 7 0 1 1 6 10"/><path d="M48 50a7 7 0 1 1 8-6"/><path d="M70 48a7 7 0 1 1-4-8"/></g></g><g class="tents" fill="none" stroke-linecap="round"><g stroke="#e6ecff" stroke-opacity=".28" stroke-width="1.2"><path d="M14 64c-4 40 8 80 0 150"/><path d="M30 66c6 44-6 90 4 150"/><path d="M90 66c-6 44 6 90-4 150"/><path d="M106 64c4 40-8 80 0 150"/></g><g stroke="#f3dcef" stroke-opacity=".4" stroke-width="5"><path d="M50 66c-8 30 6 60-6 100"/><path d="M60 66c6 34-8 70 2 120"/><path d="M70 66c8 30-6 60 6 100"/></g></g>`;
-$$('.jelly').forEach(s=>s.innerHTML=jellySvg);
+const JC=['#eaf4ff','#62e6c8','#ff9ecf','#ffd36e','#b9a4ff'],bellD='M8 62C8 22 36 4 60 4S112 22 112 62C102 67 94 60 86 65C78 69 70 62 60 66C50 62 42 69 34 65C26 60 18 67 8 62Z';
+$('#jellyG').insertAdjacentHTML('afterend',JC.map((c,i)=>`<radialGradient id="jh${i}" r=".5"><stop offset="0" stop-color="${c}" stop-opacity=".7"/><stop offset=".55" stop-color="${c}" stop-opacity=".26"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient><radialGradient id="jt${i}" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="${c}" stop-opacity=".8"/><stop offset="1" stop-color="${c}" stop-opacity=".1"/></radialGradient>`).join(''));
+const jellySvg=`<g class="halo">${JC.map((c,i)=>`<ellipse class="gc g${i}" cx="60" cy="46" rx="66" ry="62" fill="url(#jh${i})"/>`).join('')}</g><g class="bell"><path d="${bellD}" fill="url(#jellyG)" stroke="#e8f0ff" stroke-opacity=".35"/>${[1,2,3,4].map(i=>`<path class="gc g${i}" d="${bellD}" fill="url(#jt${i})"/>`).join('')}<g fill="none" stroke="#f0d6ee" stroke-opacity=".55" stroke-width="2.2"><path d="M44 34a7 7 0 1 1 10 6"/><path d="M66 30a7 7 0 1 1 6 10"/><path d="M48 50a7 7 0 1 1 8-6"/><path d="M70 48a7 7 0 1 1-4-8"/></g></g><g class="tents" fill="none" stroke-linecap="round"><g stroke="#e6ecff" stroke-opacity=".3" stroke-width="1.2">${'<path/>'.repeat(4)}</g><g stroke="#f3dcef" stroke-opacity=".42" stroke-width="5">${'<path/>'.repeat(3)}</g></g><ellipse class="hit" cx="60" cy="48" rx="62" ry="60" fill="transparent"/>`;
+/* jellyfish: they swim freely around the menu. Each squeeze of the bell pushes one along,
+   and its tentacles ripple and trail behind. Tap one and it jets off, glowing a new colour;
+   get them all glowing the same colour and they dance. */
+{
+ const sec=$('#recipes'),tabs=$('#rTabs');
+ const J=$$('.jf').map((el,n)=>{el.querySelector('svg').innerHTML=jellySvg;return{el,n,jet:el.querySelector('.jjet'),bell:el.querySelector('.bell'),halo:el.querySelector('.halo'),hit:el.querySelector('.hit'),paths:[...el.querySelectorAll('.tents path')],x:0,y:0,vx:0,vy:0,a:(Math.random()-.5)*20,P:2500+Math.random()*1300,p:Math.random(),ph:Math.random()*6.3,rest:0,bias:(Math.random()*2-1)*45,bt:2,ty:0,trail:0,str:1,w:90,h:172,k:1,idx:-1}}),N=J.length;
+ if(sec&&N){
+  const TENT=[[14,150,0],[30,152,0],[90,152,0],[106,150,0],[50,100,1],[60,122,1],[70,100,1]];
+  const spots=[[.84,.02],[.6,.08],[.04,.3],[.86,.52],[.38,.76]],TOP=110; /* bells stay this far below the top edge of the menu */
+  const facts=['Jellyfish have no brain, no heart and no bones.','Jellyfish are about 95 percent water.','Jellyfish were drifting through the sea long before the dinosaurs.','A group of jellyfish is called a smack.','Many deep-sea jellies make their own light.','Jellyfish swim by squeezing their bell, like a little pump.'];
+  /* the bell over one pulse: a quick squeeze, then a slow relax with a little overshoot */
+  const shape=p=>{if(p<.24){const e=Math.sin(p/.24*Math.PI/2);return[1-.12*e,1+.08*e,e]}const u=(p-.24)/.76,e=1-Math.pow(1-u,3),o=Math.sin(u*Math.PI)*.05;return[.88+.12*e+o,1.08-.08*e-o*.6,1-e]};
+  const draw=(j,tm)=>{
+   let[sx,sy,c]=shape(j.p);const m=j.rest?.2:1;sx=1+(sx-1)*m;sy=1+(sy-1)*m;c*=m;
+   j.bell.style.transform=`scale(${sx.toFixed(3)},${sy.toFixed(3)})`;j.halo.style.opacity=(.68+.32*c).toFixed(2);
+   const ry=10.5+54.5*sy;
+   TENT.forEach(([rx,L,arm],i)=>{
+    const x0=60+(rx-60)*sx,amp=(arm?8:5.5)*(j.rest?1.25:1),wl=arm?1.3:1.9,sp=arm?.0015:.0021,ph=j.ph+i*1.7,pts=[];
+    for(let s=0;s<=6;s++){const t=s/6;pts.push([x0+amp*Math.pow(t,1.25)*Math.sin(t*wl*6.283-tm*sp+ph)+j.trail*t*t*(arm?.75:1),ry+L*j.str*t])}
+    let d=`M${f1(pts[0][0])} ${f1(pts[0][1])}`;
+    for(let s=1;s<6;s++)d+=`Q${f1(pts[s][0])} ${f1(pts[s][1])} ${f1((pts[s][0]+pts[s+1][0])/2)} ${f1((pts[s][1]+pts[s+1][1])/2)}`;
+    j.paths[i].setAttribute('d',d+`L${f1(pts[6][0])} ${f1(pts[6][1])}`);
+   });
+   j.el.style.transform=`translate(${f1(j.x)}px,${f1(j.y)}px) rotate(${f1(j.a)}deg)`;
+  };
+  const size=()=>J.forEach(j=>{j.w=j.el.offsetWidth||90;j.h=j.el.offsetHeight||172;j.k=j.w/90});
+  let placed=false;
+  const place=()=>{if(placed)return;placed=true;size();const W=sec.clientWidth,H=sec.clientHeight;J.forEach(j=>{const[fx,fy]=spots[j.n%spots.length];j.x=fx*(W-j.w);j.y=Math.max(TOP,fy*Math.max(0,H-j.h));j.ty=j.y+j.h*.17;draw(j,0)})};
+  setTimeout(place,0);
+  addEventListener('resize',size,{passive:true});
+
+  let run=false,raf=0,last=0,px=0,py=0,pon=false;
+  /* with a mouse they are a little shy: they drift away as it comes close, then let you boop them */
+  if(matchMedia('(hover: hover) and (pointer: fine)').matches){addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;pon=true},{passive:true});document.documentElement.addEventListener('pointerleave',()=>{pon=false})}
+  const step=now=>{
+   raf=0;if(!run)return;place();
+   const f=Math.min(3,(now-(last||now-16.7))/16.7);last=now;
+   const sr=sec.getBoundingClientRect(),W=sr.width,H=sr.height;
+   let tb=null;if(tabs){const r=tabs.getBoundingClientRect();tb=[r.left-sr.left-28,r.top-sr.top-28,r.right-sr.left+28,r.bottom-sr.top+28]}
+   for(const j of J){
+    const cx=j.x+j.w/2,cy=j.y+j.h*.17;
+    j.p+=f*16.7/j.P;
+    /* every few pulses it picks a new direction and a new depth to drift to: above that depth it rests and sinks, below it swims up */
+    const lo=TOP+40,hi=Math.max(lo,H-j.h*.85-30);
+    if(j.p>=1){j.p-=1;if(--j.bt<=0){j.bias=(Math.random()*2-1)*50;j.bt=3+(Math.random()*5|0);if(Math.random()<.6)j.ty=lo+Math.random()*(hi-lo)}if(j.rest>0)j.rest--;else if(Math.random()<.12)j.rest=1;if(cy<j.ty-70)j.rest=Math.max(j.rest,1);if(cy>j.ty+70)j.rest=0;if(cy<TOP)j.rest=Math.max(j.rest,2)}
+    /* it turns away from the sides */
+    let aT=j.bias+Math.sin(now*.00031+j.ph)*16+Math.sin(now*.00071+j.ph*1.9)*8;const mx=j.w*1.5;
+    if(cx<mx)aT+=60*(1-cx/mx);else if(cx>W-mx)aT-=60*(1-(W-cx)/mx);
+    j.a+=(Math.max(-62,Math.min(62,aT))-j.a)*.012*f;
+    const ra=j.a*Math.PI/180,hx=Math.sin(ra),hy=-Math.cos(ra);
+    if(!j.rest&&j.p<.24){const th=Math.sin(j.p/.24*Math.PI)*.07*j.k*f;j.vx+=hx*th;j.vy+=hy*th}
+    j.vy+=(j.rest?.008:.004)*f;if(cy<TOP)j.vy+=.03*f*(1-Math.max(0,cy)/TOP);
+    /* keep clear of the filter buttons so they stay easy to tap */
+    if(tb&&cx>tb[0]&&cx<tb[2]&&cy>tb[1]&&cy<tb[3]){const g=.07*f,e=[cx-tb[0],tb[2]-cx,cy-tb[1],tb[3]-cy],q=e.indexOf(Math.min(...e));if(q===0)j.vx-=g;else if(q===1)j.vx+=g;else if(q===2)j.vy-=g;else j.vy+=g}
+    if(pon){const dx=cx+sr.left-px,dy=cy+sr.top-py,d=Math.hypot(dx,dy);if(d>1&&d<170){const o=.02*Math.sin(Math.PI*Math.min(1,(170-d)/170*1.3))*f/d;j.vx+=dx*o;j.vy+=dy*o}}
+    const dr=Math.pow(.976,f);j.vx*=dr;j.vy*=dr;j.x+=j.vx*f;j.y+=j.vy*f;
+    const x0=-j.w*.25,x1=W-j.w*.75,y0=8,y1=Math.max(y0,H-j.h-30);
+    if(j.x<x0){j.x=x0;j.vx=Math.abs(j.vx)*.3}else if(j.x>x1){j.x=x1;j.vx=-Math.abs(j.vx)*.3}
+    if(j.y<y0){j.y=y0;j.vy=Math.abs(j.vy)*.3}else if(j.y>y1){j.vy=Math.min(j.vy,0)-.06*f;j.y=Math.min(j.y,H-j.h*.5)}
+    /* tentacles trail behind sideways motion and stretch out when it speeds forward */
+    const vl=j.vx*Math.cos(ra)+j.vy*Math.sin(ra),vf=j.vx*hx+j.vy*hy;
+    j.trail+=(Math.max(-26,Math.min(26,-vl*16))-j.trail)*.06*f;
+    j.str+=(1+Math.max(-1.5,Math.min(3,vf))*.05-j.str)*.08*f;
+    draw(j,now);
+   }
+   raf=requestAnimationFrame(step);
+  };
+  if(!calm&&'IntersectionObserver' in window)new IntersectionObserver(es=>{run=es[es.length-1].isIntersecting;if(run&&!raf){last=0;raf=requestAnimationFrame(step)}}).observe(sec);
+
+  let taps=0,fact=0;
+  const ring=el=>{const r=document.createElement('span');r.className='jring';el.append(r);setTimeout(()=>r.remove(),1100)};
+  const dance=el=>{el.classList.remove('dance');void el.offsetWidth;el.classList.add('dance')};
+  const mid=j=>{const r=j.hit.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+  J.forEach(j=>{
+   j.el.addEventListener('animationend',e=>{if(e.target===j.jet)j.el.classList.remove('dance')});
+   j.el.addEventListener('click',()=>{
+    const first=!taps++;
+    j.idx=(j.idx+1)%4;const c=String((j.n+j.idx)%4+1);j.el.dataset.c=c;ring(j.el);
+    const ra=j.a*Math.PI/180,up=Math.max(.25,Math.min(1,(j.y+j.h*.17-40)/220));j.vx+=Math.sin(ra)*4*j.k;j.vy-=Math.cos(ra)*4*j.k*up;j.p=0;j.rest=0;
+    const[x,y]=mid(j);bubbleAt(x,y,10);
+    const same=J.filter(o=>o.el.dataset.c===c);
+    if(same.length===N){same.forEach(o=>{dance(o.el);if(o!==j)ring(o.el)});for(let i=1;i<7;i++)setTimeout(()=>J.forEach(o=>{const[a,b]=mid(o);bubbleAt(a,b,4)}),i*170);toast(`All ${N} in sync! The jellyfish are dancing.`)}
+    else if(first)toast('Boop! Tap the jellyfish until they all glow the same colour.');
+    else if(same.length>1){same.forEach(o=>dance(o.el));toast(`${same.length} of ${N} jellyfish glow the same colour. Keep going!`)}
+    else toast('Boop! '+facts[fact++%facts.length]);
+   });
+  });
+ }
+}
 $$('.turtle').forEach(s=>s.innerHTML=`<g opacity=".85"><path class="flip a" d="M142 60C150 30 122 6 84 2C106 18 118 38 124 62Z" fill="#5f6a4c"/><path class="flip b" d="M142 100C150 130 122 154 84 158C106 142 118 122 124 98Z" fill="#5f6a4c"/><path d="M78 68C62 58 46 56 36 60C50 66 60 72 74 76ZM78 92C62 102 46 104 36 100C50 94 60 88 74 84Z" fill="#56604a"/><ellipse cx="170" cy="80" rx="16" ry="12" fill="#6b7656"/><ellipse cx="194" cy="80" rx="22" ry="16" fill="#717c5c"/><circle cx="204" cy="73" r="2.4" fill="#111"/><ellipse cx="118" cy="80" rx="58" ry="45" fill="url(#shellG)"/><g fill="none" stroke="#c9b089" stroke-opacity=".35" stroke-width="2"><path d="M86 80L98 64H138L152 80L138 96H98Z"/><path d="M98 64L90 40M138 64L146 40M98 96L90 120M138 96L146 120M118 64V36M118 96V124M86 80H62M152 80H174"/></g><ellipse cx="104" cy="62" rx="26" ry="10" fill="#fff" opacity=".06"/></g>`);
 $$('.manta').forEach(s=>s.innerHTML=`<g opacity=".72"><g class="wings"><path d="M150 34C170 34 186 48 196 64C230 70 270 82 298 108C264 104 228 104 196 110C186 124 170 132 150 132C130 132 114 124 104 110C72 104 36 104 2 108C30 82 70 70 104 64C114 48 130 34 150 34Z" fill="url(#mantaG)"/><path d="M118 70C126 62 138 60 146 64C136 70 126 74 118 70ZM182 70C174 62 162 60 154 64C164 70 174 74 182 70Z" fill="#c9d6cf" opacity=".22"/></g><path d="M140 38C134 26 136 16 143 13C146 22 146 30 146 36ZM160 38C166 26 164 16 157 13C154 22 154 30 154 36Z" fill="#0f2622"/><path d="M150 132L153 168" stroke="#0f2622" stroke-width="2.4" stroke-linecap="round"/></g>`);
 
