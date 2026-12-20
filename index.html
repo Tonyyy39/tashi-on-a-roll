@@ -160,8 +160,9 @@ h1 em{font-style:italic;font-weight:500}
 @media(max-width:600px){.ph.big{grid-column:auto}.ph.big,.ph.tall{grid-row:auto}.ph.big img,.ph.tall video{position:static;height:auto;aspect-ratio:4/3}.ph.tall video{aspect-ratio:4/5}}
 dialog{border:0;padding:0;border-radius:22px;background:#0a2a22;color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 1px var(--line);max-height:calc(100% - 24px);overflow:auto}
 dialog::backdrop{background:rgba(1,10,7,.84)}
-#lb{width:min(980px,calc(100% - 24px))}
-#lb .media img,#lb .media video{display:block;width:100%;max-height:72vh;object-fit:contain;background:#000}
+#lb{width:min(980px,calc(100% - 24px));background:#0b382d}
+#lb::backdrop{background:rgba(8,45,36,.94)}
+#lb .media img,#lb .media video{display:block;width:100%;max-height:72vh;object-fit:contain;background:transparent}
 #lb .cap{padding:18px 22px 22px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between}
 #lb .cap>div:first-child{flex:1 1 320px}
 #lb h3{margin:0 0 4px}#lb p{margin:0;color:var(--muted)}
@@ -453,7 +454,7 @@ footer p{color:var(--muted)}
     <a class="btn ghost" href="#kitchen">See our kitchen</a>
    </div>
    <ul class="stats">
-    <li><b id="sPhotos">11</b>photos and clips from our kitchen</li>
+    <li><b id="sPhotos">17</b>photos and clips from our kitchen</li>
     <li><b id="sRec">11</b>dishes on our menu</li>
     <li><b>5</b>pearls hidden down the page</li>
    </ul>
@@ -963,7 +964,7 @@ if(!calm&&'IntersectionObserver' in window){const io=new IntersectionObserver(es
 
 /* ---------- menu ---------- */
 const recipes=typeof RECIPES!=='undefined'?RECIPES:[];
-const recPhoto={'Chocolate nuts cookie':'nut-cookies.jpg','Pumpkin hummus salad':'hummus-plate.jpg','Chocolate strawberry shortcake':'strawberry-shortcake.jpg','Open toasts':'cheese-toast.jpg'};const ico={
+const recPhoto={'Chocolate nuts cookie':'nut-cookies.jpg','Pumpkin hummus salad':'hummus-plate.jpg','Chocolate strawberry shortcake':'strawberry-shortcake.jpg','Open toasts':'cheese-toast.jpg','Focaccia':'focaccia.jpg','Cinnamon rolls':'cinnamon-rolls.jpg','Greek pasta salad':'feta-salad.jpg'};const ico={
  bowl:'<path d="M8 30h48c0 13-10 22-24 22S8 43 8 30Z"/><path d="M16 30c2-6 6-9 10-8M27 30c1-7 5-10 9-9M38 30c2-5 6-8 10-6"/><circle cx="22" cy="24" r="2.4"/><circle cx="42" cy="23" r="2.4"/><path d="M24 52h16"/>',
  cookie:'<path d="M50 20a22 22 0 1 1-12-8 6 6 0 0 0 6 6 6 6 0 0 0 6 2Z"/><path d="M24 26l3 2M36 34l2 3M24 40l3 1M40 44l1 3M30 46l2 1"/>',
  glass:'<path d="M12 20h40l-4 32H16Z"/><path d="M13.4 30h37.2M14.6 40h34.8"/><path d="M27 14c0-4 3-6 5-6s5 2 5 6c0 3-3 5-5 6-2-1-5-3-5-6Z"/>',
@@ -995,15 +996,21 @@ const showDish=name=>{
 const photos=[
  {f:'cheese-board.jpg',w:1200,h:800,k:'Savoury',big:1,t:'Whipped cheese board',d:'Four whipped rounds, topped with tomato and basil, jalapeño and crispy onion, pomegranate and mint, and chilli flakes with honey. Served with jalapeño rosemary focaccia, tortilla chips and cucumber.'},
  {v:'cake-graded.mp4',k:'Sweet',tall:1,t:'Moss cake',d:'A round cake piped with a green buttercream spiral, pink lines, tiny yellow flowers and a purple shell border.'},
- {f:'nut-cookies.jpg',w:960,h:820,k:'Sweet',t:'Chocolate nut cookies',d:'Thick cookies with pools of dark chocolate and chopped nuts, fresh off the tray.'},
- {f:'strawberry-shortcake.jpg',w:1200,h:850,k:'Sweet',t:'Chocolate strawberry shortcake',d:'Two chocolate sponge layers with soft whipped cream and rows of sliced strawberries.'},
+ {f:'focaccia.jpg',w:1200,h:800,k:'Savoury',t:'Jalapeño focaccia',d:'Golden, dimpled focaccia topped with jalapeño slices and sprigs of rosemary.'},
+ {f:'cinnamon-rolls.jpg',w:1200,h:800,k:'Sweet',t:'Cinnamon rolls',d:'Big, soft cinnamon rolls cooling on the rack, under a glossy glaze swirled with cream cheese icing.'},
  {v:'dip-slow.mp4',k:'Savoury',sq:1,t:'Garlic and herb whipped cheese',d:'Cream cheese whipped with dried parsley, then garlic cloves in olive oil folded through.'},
+ {f:'nut-cookies.jpg',w:960,h:820,k:'Sweet',t:'Chocolate nut cookies',d:'Thick cookies with pools of dark chocolate and chopped nuts, fresh off the tray.'},
  {f:'cheese-toast.jpg',w:1200,h:984,k:'Savoury',t:'Open toast with cream cheese dip',d:'A thick slice of bread spread with our garlic and herb cream cheese dip, red pepper, basil, toasted hazelnuts and a drizzle of honey.'},
- {f:'berry-chocolate.jpg',w:1200,h:712,k:'Sweet',t:'Chocolate berry bake',d:'A chocolate bake under a glossy chocolate layer, piled with strawberries, blueberries and mulberries.'},
+ {f:'strawberry-shortcake.jpg',w:1200,h:850,k:'Sweet',t:'Chocolate strawberry shortcake',d:'Two chocolate sponge layers with soft whipped cream and rows of sliced strawberries.'},
+ {f:'choc-walnut-bake.jpg',w:1200,h:800,k:'Sweet',t:'Chocolate walnut tray bake',d:'A soft tray bake topped with melted dark chocolate and toasted walnuts.'},
  {f:'whipped-honey.jpg',w:1200,h:800,k:'Savoury',t:'Honey-drizzled whipped cheese',d:'Smooth whipped cheese with ribbons of honey and toasted, spiced crumbs.'},
- {f:'hummus-plate.jpg',w:960,h:900,k:'Savoury',t:'Pumpkin hummus salad',d:'Smooth hummus with crispy chickpeas and toasted seeds, roasted pumpkin wedges and a lettuce and orange salad.'},
+ {f:'berry-chocolate.jpg',w:1200,h:712,k:'Sweet',t:'Chocolate berry bake',d:'A chocolate bake under a glossy chocolate layer, piled with strawberries, blueberries and mulberries.'},
+ {f:'feta-salad.jpg',w:1200,h:800,k:'Savoury',t:'Greek pasta salad',d:'Our Greek pasta salad with red and yellow cherry tomatoes, cucumber, red pepper, red onion and basil, crumbled feta and a sprinkle of herbs.'},
  {f:'strawberry-cup.jpg',w:800,h:650,k:'Sweet',t:'Strawberry cream cup',d:'Soft pink cream with sliced fresh strawberries.'},
- {f:'beetroot-hummus.jpg',w:900,h:1600,k:'Savoury',pos:'50% 33%',t:'Beetroot hummus',d:'Bright beetroot hummus swirled across the plate, finished with za\'atar oil, sesame and crispy golden garlic.'}
+ {f:'hummus-plate.jpg',w:960,h:900,k:'Savoury',t:'Pumpkin hummus salad',d:'Smooth hummus with crispy chickpeas and toasted seeds, roasted pumpkin wedges and a lettuce and orange salad.'},
+ {f:'choc-chunk-cookies.jpg',w:900,h:1200,k:'Sweet',t:'Chocolate chunk cookies',d:'Thick, domed cookies loaded with chunks of dark chocolate.'},
+ {f:'beetroot-hummus.jpg',w:900,h:1600,k:'Savoury',pos:'50% 33%',t:'Beetroot hummus',d:'Bright beetroot hummus swirled across the plate, finished with za\'atar oil, sesame and crispy golden garlic.'},
+ {f:'our-table.jpg',w:1200,h:800,k:'Savoury',t:'Our table',d:'A night of cooking together: the whipped cheese board, jalapeño focaccia, Greek pasta salad and chocolate-coated pecans.'}
 ];
 $('#sPhotos').textContent=photos.length;
 const playSvg='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4Z" fill="currentColor"/></svg>';
@@ -1026,7 +1033,7 @@ $('#lbPrev').addEventListener('click',()=>showItem(pcur-1));
 $('#lbNext').addEventListener('click',()=>showItem(pcur+1));
 $('#lbClose').addEventListener('click',closeLb);
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
-lb.addEventListener('close',()=>{$('#lbMedia').innerHTML=''});
+lb.addEventListener('close',()=>{if(!lb.open)$('#lbMedia').innerHTML=''});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showItem(pcur-1);if(e.key==='ArrowRight')showItem(pcur+1)});
 $$('#phTabs button').forEach(b=>b.addEventListener('click',()=>{pf=b.dataset.p;$$('#phTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPhotos()}));
 
