@@ -115,7 +115,8 @@ h1 em{font-style:italic;font-weight:500}
 .reef{position:absolute;bottom:0;z-index:1;pointer-events:none;height:min(96%,900px);aspect-ratio:300/900;width:auto}
 .reef.l{left:-12px}.reef.r{right:-12px;transform:scaleX(-1)}
 .ledge{position:absolute;left:0;bottom:-2px;width:100%;height:clamp(60px,7vw,96px);z-index:1;pointer-events:none}
-@media(max-width:760px){.reef{opacity:.4;height:min(70%,560px)}}
+/* phones: no tall side reefs behind the cards (each section keeps its seabed strip), and only the edge kelp in the hero */
+@media(max-width:760px){.reef{display:none}#heroSea .kx{display:none}}
 .critter{position:absolute;z-index:1;pointer-events:none}
 /* jellyfish you can boop: they swim freely around the menu (moved by script) */
 .jf{position:absolute;left:0;top:0;z-index:3;display:block;width:clamp(64px,7vw,104px);min-height:0;padding:0;border-radius:14px;background:none;pointer-events:none;transform-origin:50% 17%;transition:none;-webkit-tap-highlight-color:transparent}
@@ -841,11 +842,12 @@ const PAL=[
  $('#hRays').innerHTML=rays;
  let far=rock(R,-40,700,560,110,'url(#rockF)')+rock(R,420,720,520,90,'url(#rockF)')+rock(R,880,690,620,140,'url(#rockF)');
  const fk={grad:'kelpFar',stipe:'#24584a',w:2,L:34,gap:30};
- [60,150,250,520,640,900,980,1080,1190,1300,1390].forEach(x=>far+=kelp(R,x,720+R()*30,420+R()*300,fk));
+ /* kx = kelp that stands behind the text on a phone (the hero is pinned to its right edge there), hidden on small screens */
+ [60,150,250,520,640,900,980,1080,1190,1300,1390].forEach(x=>{const k=kelp(R,x,720+R()*30,420+R()*300,fk);far+=x>=1000&&x<1380?`<g class="kx">${k}</g>`:k});
  $('#hFar').innerHTML=`<g opacity=".7">${far}</g>`;
  let mid=rock(R,820,820,700,210,'url(#rockN)')+rock(R,-60,850,520,150,'url(#rockN)');
  const mk={grad:'kelpA',stipe:'#4a5a28',bulb:'#66723a',w:3.2,L:58,gap:38,amp:14};
- [880,960,1050,1150,1260,1350,1420].forEach(x=>mid+=kelp(R,x,780+R()*40,640+R()*200,mk));
+ [880,960,1050,1150,1260,1350,1420].forEach(x=>{const k=kelp(R,x,780+R()*40,640+R()*200,mk);mid+=x>=1000&&x<1400?`<g class="kx">${k}</g>`:k});
  [10,90,175].forEach(x=>mid+=kelp(R,x,840,560+R()*220,mk));
  $('#hMid').innerHTML=mid;
  let fr=rock(R,1000,912,460,150,'url(#rockD)')+rock(R,-30,920,360,90,'url(#rockD)')+`<path d="M0 900V872Q360 852 720 866T1440 870V900Z" fill="url(#sandG)"/>`;
