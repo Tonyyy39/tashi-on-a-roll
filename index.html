@@ -78,6 +78,14 @@ h1 em{font-style:italic;font-weight:500}
 .logo span,.hero h1{color:#f0cf8a}
 .logo em,.hero h1 em{color:#8fe3c8;font-style:italic;font-weight:500}
 .hero h1{white-space:nowrap;font-size:clamp(36px,13.4vw,104px)}
+/* the cookie drawing stands in for the "o" in "roll": body on the line, legs hanging below like a "g" */
+.ck{display:inline-block;height:.88em;width:auto;vertical-align:-.17em;margin:0 .03em -.16em -.05em;transform-origin:50% 96%;-webkit-user-drag:none;user-select:none}
+.hero h1 .ck{animation:ckwad 2.6s ease-in-out infinite}
+.hero h1 .ck:hover,.logo:hover .ck{animation:ckwad .8s ease-in-out infinite}
+/* small names in the top bar and footer: a touch bigger so the legs stay visible (and not the 38px logo size) */
+.logo .ck{display:inline-block;width:auto;height:1em;vertical-align:-.21em;margin:0 .02em -.16em -.04em}
+@keyframes ckwad{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-.02em)}}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .hero-copy{max-width:820px;text-shadow:0 2px 24px rgba(2,14,10,.6)}
 .hero .lead{font-size:clamp(18px,1.6vw,21px);color:#d3e3da;max-width:600px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
@@ -421,7 +429,7 @@ footer p{color:var(--muted)}
  <div class="wrap">
   <a class="logo" href="#top">
    <img src="brand/logo.svg" width="38" height="38" alt="">
-   <span>Tashi <em>on a roll</em></span></a>
+   <span>Tashi <em>on a r<img class="ck" src="brand/cookie-o.png" width="278" height="340" alt="" draggable="false"><span class="vh">o</span>ll</em></span></a>
   <div class="links">
    <a href="#kitchen">Our kitchen</a><a href="#recipes">Menu</a><a href="#story">Our story</a><a href="#builder">Make your own</a><a href="#play">Play</a>
   </div>
@@ -457,7 +465,7 @@ footer p{color:var(--muted)}
   <div class="hero-copy">
    <img class="hero-logo" src="brand/logo.svg" width="96" height="96" alt="Tashi on a roll logo">
    <ul class="tags"><li>Fresh pasta</li><li>Baked goodies</li><li>Breads</li></ul>
-   <h1>Tashi <em>on a roll</em></h1>
+   <h1>Tashi <em>on a r<img class="ck" src="brand/cookie-o.png" width="278" height="340" alt="" draggable="false"><span class="vh">o</span>ll</em></h1>
    <p class="lead">Two friends making fresh pasta, baked goodies and breads together.</p>
    <div class="cta">
     <a class="btn go" href="#recipes">See our menu</a>
@@ -723,7 +731,7 @@ footer p{color:var(--muted)}
 
 <footer class="band" data-reef="r" style="padding-block:clamp(72px,8vw,110px) 48px">
  <div class="wrap">
-  <div><div class="logo"><img src="brand/logo.svg" width="38" height="38" alt=""><span>Tashi <em>on a roll</em></span></div><p style="margin:.5em 0 0">The pasta, bakes and breads we make together.</p><p style="margin:.3em 0 0;font-size:15px" id="fpearls">Pearls found: 0 of 5</p></div>
+  <div><div class="logo"><img src="brand/logo.svg" width="38" height="38" alt=""><span>Tashi <em>on a r<img class="ck" src="brand/cookie-o.png" width="278" height="340" alt="" draggable="false"><span class="vh">o</span>ll</em></span></div><p style="margin:.5em 0 0">The pasta, bakes and breads we make together.</p><p style="margin:.3em 0 0;font-size:15px" id="fpearls">Pearls found: 0 of 5</p></div>
   <nav aria-label="Footer"><a href="#kitchen">Our kitchen</a><a href="#recipes">Menu</a><a href="#story">Our story</a><a href="#builder">Make your own</a><a href="#play">Play</a><a href="#top">Back to the surface</a></nav>
  </div>
 </footer>
