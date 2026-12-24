@@ -4,12 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tashi on a roll</title>
-<meta name="description" content="Tashi on a roll: two friends who cook together. Fresh pasta, baked goodies and breads, with photos and clips from our kitchen.">
+<meta name="description" content="Until now, you needed an invite to eat our food. This is our first time out in the open. Fresh pasta, baked goodies and breads by Chiba and Tony.">
 <meta name="theme-color" content="#06261e">
 <meta property="og:title" content="Tashi on a roll">
-<meta property="og:description" content="Fresh pasta, baked goodies and breads from two friends' kitchen.">
-<link rel="icon" href="brand/logo.svg" type="image/svg+xml">
-<meta name="claude:search" content="Tashi on a roll, a showcase site for two friends who cook together: fresh pasta, baked goodies and breads. A dark green, realistic deep-sea theme runs down the whole page with giant kelp, rocks, anemones, sea fans, jellyfish, a sea turtle, a manta ray, marine snow and a school of fish that scatters from the cursor, plus a depth gauge as you dive down the page. Real kitchen photos and clips, a menu of ten dishes we make, a whipped cheese topping game, a pearl hunt, a dough game and a quiz.">
+<meta property="og:description" content="Until now, you needed an invite to eat our food. This is our first time out in the open.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tonyyy39.github.io/tashi-on-a-roll/">
+<meta property="og:image" content="https://tonyyy39.github.io/tashi-on-a-roll/brand/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="image_src" href="brand/share.jpg">
+<link rel="icon" href="brand/favicon.png" type="image/png">
+<meta name="claude:search" content="Tashi on a roll, a showcase site for two friends who cook together: fresh pasta, baked goodies and breads. A dark green, realistic deep-sea theme runs down the whole page with giant kelp, rocks, anemones, sea fans, jellyfish, a sea turtle, a manta ray, marine snow and a school of fish that scatters from the cursor, plus a depth gauge as you dive down the page. What is on their stall, every dish in one kitchen gallery of photos and clips, a contact box, a whipped cheese topping game, a pearl hunt, a dough game and a quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -58,38 +65,30 @@ header,main,footer{position:relative;z-index:1}
 /* nav */
 nav.top{position:sticky;top:0;z-index:30;background:rgba(3,20,15,.88);border-bottom:1px solid var(--line)}
 nav.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;max-width:none;padding-inline:max(4vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;font:600 23px Fraunces,Georgia,serif;text-decoration:none;white-space:nowrap;flex:none;color:#f3f6ef}
-.logo img{width:38px;height:38px;flex:none;display:block}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.logo .lg{height:46px;width:auto;flex:none;display:block}footer .logo .lg{height:92px}
 .links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .links a{text-decoration:none;font-weight:500;font-size:15px;padding:9px 12px;border-radius:999px;white-space:nowrap;flex:none;color:var(--muted)}
 .links a:hover{color:var(--text);background:rgba(255,255,255,.06)}
 #pchip{flex:none;min-height:40px;padding:0 14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);font-size:14.5px;gap:7px}
 #pchip svg{width:18px;height:18px}
 #pchip.done{background:var(--gold);color:var(--goldink)}
-@media(max-width:640px){nav .logo span{display:none}}
 
 /* hero */
 .hero{min-height:min(100svh,920px);display:flex;align-items:center;padding-top:clamp(80px,10vw,140px);padding-bottom:clamp(190px,20vw,280px)}
 .hero-sea{position:absolute;inset:0;width:100%;height:100%;z-index:0;cursor:pointer;touch-action:manipulation}
 .hero .wrap{width:100%;pointer-events:none}
 .hero .wrap a,.hero .wrap button{pointer-events:auto}
-.hero-logo{display:block;width:clamp(72px,7vw,96px);height:auto;margin:0 0 24px}
-h1 em{font-style:italic;font-weight:500}
-.logo span,.hero h1{color:#f0cf8a}
-.logo em,.hero h1 em{color:#8fe3c8;font-style:italic;font-weight:500}
-.hero h1{white-space:nowrap;font-size:clamp(36px,13.4vw,104px)}
-/* the cookie drawing stands in for the "o" in "roll": body on the line, legs hanging below like a "g" */
-.ck{display:inline-block;height:.88em;width:auto;vertical-align:-.17em;margin:0 .03em -.16em -.05em;transform-origin:50% 96%;-webkit-user-drag:none;user-select:none}
-.hero h1 .ck{animation:ckwad 2.6s ease-in-out infinite}
-.hero h1 .ck:hover,.logo:hover .ck{animation:ckwad .8s ease-in-out infinite}
-/* small names in the top bar and footer: a touch bigger so the legs stay visible (and not the 38px logo size) */
-.logo .ck{display:inline-block;width:auto;height:1em;vertical-align:-.21em;margin:0 .02em -.16em -.04em}
-@keyframes ckwad{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-.02em)}}
-.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.hero-logo{display:block;width:clamp(104px,10vw,136px);height:auto;margin:0 0 18px;filter:drop-shadow(0 8px 16px rgba(2,14,10,.4))}
+.hero h1{position:relative;margin:0 0 20px;line-height:0}
+/* sunlit water near the surface, so the dark green letters read without anything around them */
+.hero h1::before{content:"";position:absolute;z-index:-1;left:-50vw;width:200vw;top:-100vh;bottom:-170px;pointer-events:none;background:linear-gradient(180deg,rgba(143,211,186,.66),rgba(143,211,186,.66) calc(100% - 215px),rgba(143,211,186,.5) calc(100% - 160px),rgba(143,211,186,.26) calc(100% - 95px),rgba(143,211,186,.09) calc(100% - 40px),rgba(143,211,186,0));-webkit-mask-image:linear-gradient(90deg,#000 96vw,rgba(0,0,0,.35) 128vw,rgba(0,0,0,.2));mask-image:linear-gradient(90deg,#000 96vw,rgba(0,0,0,.35) 128vw,rgba(0,0,0,.2))}
+@media(max-width:760px){.hero h1::before{-webkit-mask-image:none;mask-image:none}}
+.hero h1 img{display:block;width:600px;max-width:100%;height:auto;-webkit-user-drag:none;user-select:none}
 .hero-copy{max-width:820px;text-shadow:0 2px 24px rgba(2,14,10,.6)}
 .hero .lead{font-size:clamp(18px,1.6vw,21px);color:#d3e3da;max-width:600px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
-.tags li{border:1px solid var(--line2);border-radius:999px;padding:5px 14px;font-size:14px;color:#d3e3da;background:rgba(3,20,15,.35);text-shadow:none}
+.tags li{border:1px solid var(--line2);border-radius:999px;padding:5px 14px;font-size:14px;color:#e4efe8;background:rgba(3,30,23,.58);text-shadow:none}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 38px}
 .hero .ghost{background:rgba(3,20,15,.35)}
 .stats{display:flex;flex-wrap:wrap;gap:14px 34px;list-style:none;margin:0;padding:0}
@@ -118,7 +117,7 @@ h1 em{font-style:italic;font-weight:500}
 /* phones: no tall side reefs behind the cards (each section keeps its seabed strip), and only the edge kelp in the hero */
 @media(max-width:760px){.reef{display:none}#heroSea .kx{display:none}}
 .critter{position:absolute;z-index:1;pointer-events:none}
-/* jellyfish you can boop: they swim freely around the menu (moved by script) */
+/* jellyfish you can boop: they swim freely around the kitchen photos (moved by script) */
 .jf{position:absolute;left:0;top:0;z-index:3;display:block;width:clamp(64px,7vw,104px);min-height:0;padding:0;border-radius:14px;background:none;pointer-events:none;transform-origin:50% 17%;transition:none;-webkit-tap-highlight-color:transparent}
 .jf.m{width:clamp(54px,5.6vw,84px)}
 .jf.s{width:clamp(46px,4.4vw,64px)}
@@ -153,18 +152,14 @@ h1 em{font-style:italic;font-weight:500}
 /* kitchen */
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px 24px;margin-bottom:30px}
 .head p{margin:0}
-.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:26px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
-.tabs button{min-height:40px;padding:0 16px;font-size:15px;color:var(--muted);font-weight:500}
-.tabs button:hover{transform:none;color:var(--text)}
-.tabs button[aria-pressed=true]{background:var(--text);color:#06221a;font-weight:600}
 .photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;grid-auto-flow:dense}
-@media(min-width:980px){.ph.big{aspect-ratio:3/2}}
+/* .wd: the four 3:2 photos beside the second clip, so both clips come out the same height */
+@media(min-width:980px){.ph.big{aspect-ratio:3/2}.ph.wd img{aspect-ratio:1.518!important}}
 @media(max-width:979px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.photos{grid-template-columns:minmax(0,1fr)}}
 .ph{position:relative;display:flex;flex-direction:column;width:100%;min-height:0;padding:0;border-radius:18px;overflow:hidden;background:#0b2c24;box-shadow:var(--shadow);text-align:left;color:#fff}
 .ph:hover{transform:none}
 .ph>img,.ph>video{flex:1 1 auto;min-height:0}
-.ph.sq video{aspect-ratio:1/1}
 .ph img,.ph video{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .6s ease}
 .ph:hover img,.ph:hover video{transform:scale(1.04)}
 .ph .cap{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 14px;background:linear-gradient(rgba(2,14,10,0),rgba(2,14,10,.9))}
@@ -174,9 +169,9 @@ h1 em{font-style:italic;font-weight:500}
 .ph .clip svg{width:10px;height:10px}
 .ph.big,.ph.tall{grid-row:span 2}
 .ph.big{grid-column:span 2}
-.ph.big img,.ph.tall video{position:absolute;inset:0;height:100%;aspect-ratio:auto}
-@media(min-width:601px) and (max-width:979px){.ph.big{grid-row:auto}.ph.big img{position:static;height:auto;aspect-ratio:3/2}.ph.sq{grid-column:span 2}}
-@media(max-width:600px){.ph.big{grid-column:auto}.ph.big,.ph.tall{grid-row:auto}.ph.big img,.ph.tall video{position:static;height:auto;aspect-ratio:4/3}.ph.tall video{aspect-ratio:4/5}}
+.ph.big img,.ph.tall img,.ph.tall video{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+@media(min-width:601px) and (max-width:979px){.ph.big{grid-row:auto}.ph.big img{position:static;height:auto;aspect-ratio:3/2}}
+@media(max-width:600px){.ph.big{grid-column:auto}.ph.big,.ph.tall{grid-row:auto}.ph.big img,.ph.tall img,.ph.tall video{position:static;height:auto;aspect-ratio:4/3}.ph.tall video{aspect-ratio:4/5}}
 dialog{border:0;padding:0;border-radius:22px;background:#0a2a22;color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 1px var(--line);max-height:calc(100% - 24px);overflow:auto}
 dialog::backdrop{background:rgba(1,10,7,.84)}
 #lb{width:min(980px,calc(100% - 24px));background:#0b382d}
@@ -189,19 +184,32 @@ dialog::backdrop{background:rgba(1,10,7,.84)}
 .dnav button{background:rgba(255,255,255,.07);min-width:48px;padding:0 16px}
 .dnav .close{background:var(--text);color:#06221a}
 
-/* menu */
-.rtools{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-bottom:26px}
-#rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr));gap:18px}
-.rcard{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow),inset 0 0 0 1px var(--line);scroll-margin:120px}
-.rcard.flash{outline:2px solid var(--gold2);outline-offset:3px}
-.rtop{position:relative;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 100% at 25% 0%,#1a4d40,#0a261f 70%)}
-.rtop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.rtop>svg{width:34%;height:auto;color:var(--gold);opacity:.9}
-.rnum{position:absolute;top:12px;left:14px;font:600 15px Fraunces,Georgia,serif;color:var(--gold2);background:rgba(2,14,10,.55);border-radius:999px;padding:3px 10px}
-.rbody{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.rcard h3{margin:0;font-size:22px}
-.rcard p{margin:0;font-size:15px;color:var(--muted);line-height:1.5}
+.ph.flash{outline:3px solid var(--gold2);outline-offset:3px}
 
+/* contact: a small box that opens from any "Contact us" button */
+.links button,footer nav button{font:500 15px/1.65 Inter,system-ui,sans-serif;min-height:0;color:var(--muted);flex:none;white-space:nowrap}
+.links button{padding:9px 12px}.links button:hover{transform:none;color:var(--text);background:rgba(255,255,255,.06)}
+footer nav button{font-weight:400;font-size:inherit;padding:0;border-radius:4px}footer nav button:hover{transform:none;color:var(--text)}
+#cbox{width:min(360px,calc(100% - 32px));padding:18px 20px 12px;background:#0b382d}
+#cbox::backdrop{background:rgba(4,24,18,.72)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:12px}.chead h3{margin:0}
+#cbox p{margin:2px 0 8px;font-size:14.5px;color:var(--muted)}
+#cbox button{min-height:40px;padding:0 14px;font-size:14px;background:rgba(255,255,255,.08)}
+#cList{list-style:none;margin:0;padding:0}
+#cList li{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:6px 0}
+#cList a{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+#cList a:hover{color:var(--gold2)}
+#cList svg{width:16px;height:16px;flex:none;color:var(--gold)}
+/* stall */
+.stall .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
+.stall .lead{margin-bottom:22px}
+.slist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.slist .egg{flex:none;width:17px;height:22px}.slist li{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.slist b{font:600 20px/1.25 Fraunces,Georgia,serif;color:#f3f6ef}
+@media(max-width:1270px){.stall .wrap{grid-template-columns:minmax(0,1fr)}}
+.slist li:last-child{border-bottom:0}@media(min-width:561px){.slist li:nth-last-child(2){border-bottom:0}}@media(max-width:560px){.slist{grid-template-columns:minmax(0,1fr)}}
+/* phones: stall and contact first in the top bar, and the hero figures side by side */
+@media(max-width:600px){.links{order:1}#pchip{order:2}.links a[href="#stall"]{order:-2}.links button{order:-1}.links a,.links button{padding-inline:10px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.stats li{font-size:13px}.stats b{font-size:28px}}
 /* story + play */
 .story-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:center;margin-bottom:clamp(28px,4vw,52px)}
 .friends{margin:0;position:relative}
@@ -228,7 +236,7 @@ dialog::backdrop{background:rgba(1,10,7,.84)}
 .qopts button:hover{transform:none;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px var(--gold)}
 .dots{display:flex;gap:6px}.dots i{width:28px;height:4px;border-radius:4px;background:rgba(255,255,255,.14)}.dots i.on{background:var(--gold)}
 .qres{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center;margin:14px 0}
-.qres .rtop{border-radius:16px;aspect-ratio:1}
+.qres img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}
 @media(max-width:820px){.play .wrap{grid-template-columns:minmax(0,1fr)}}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:flex-end}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
@@ -429,10 +437,9 @@ footer p{color:var(--muted)}
 <nav class="top" aria-label="Main">
  <div class="wrap">
   <a class="logo" href="#top">
-   <img src="brand/logo.svg" width="38" height="38" alt="">
-   <span>Tashi <em>on a r<img class="ck" src="brand/cookie-o.png" width="278" height="340" alt="" draggable="false"><span class="vh">o</span>ll</em></span></a>
+   <img class="lg" src="brand/logo.png" width="480" height="395" alt="Tashi on a roll"></a>
   <div class="links">
-   <a href="#kitchen">Our kitchen</a><a href="#recipes">Menu</a><a href="#story">Our story</a><a href="#builder">Make your own</a><a href="#play">Play</a>
+   <a href="#stall">Our stall</a><a href="#kitchen">Our kitchen</a><a href="#story">Our story</a><a href="#builder">Make your own</a><a href="#play">Play</a><button data-contact aria-haspopup="dialog">Contact us</button>
   </div>
   <button id="pchip" aria-label="Pearls found, tap for a hint"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="url(#pg)"/><ellipse cx="15" cy="14" rx="5" ry="3.4" fill="#fff" opacity=".9"/></svg><span id="pcount" aria-live="polite">0/5</span></button>
  </div>
@@ -463,18 +470,18 @@ footer p{color:var(--muted)}
   </g>
  </svg>
  <div class="wrap">
+  <img class="hero-logo" src="brand/logo.png" width="480" height="395" alt="Our logo: a sleeping cat curled up in the middle of a roll of dough">
   <div class="hero-copy">
-   <img class="hero-logo" src="brand/logo.svg" width="96" height="96" alt="Tashi on a roll logo">
+   <h1><img src="brand/name.png" width="1400" height="401" alt="Tashi on a roll" draggable="false"></h1>
    <ul class="tags"><li>Fresh pasta</li><li>Baked goodies</li><li>Breads</li></ul>
-   <h1>Tashi <em>on a r<img class="ck" src="brand/cookie-o.png" width="278" height="340" alt="" draggable="false"><span class="vh">o</span>ll</em></h1>
-   <p class="lead">Two friends making fresh pasta, baked goodies and breads together.</p>
+   <p class="lead">Until now, you needed an invite to eat our food. This is our first time out in the open.</p>
    <div class="cta">
-    <a class="btn go" href="#recipes">See our menu</a>
-    <a class="btn ghost" href="#kitchen">See our kitchen</a>
+    <a class="btn go" href="#stall">See our stall</a>
+    <button class="ghost" data-contact aria-haspopup="dialog">Contact us</button>
    </div>
    <ul class="stats">
     <li><b id="sPhotos">17</b>photos and clips from our kitchen</li>
-    <li><b id="sRec">10</b>dishes on our menu</li>
+    <li><b id="sRec">16</b>things we love to make</li>
     <li><b>5</b>pearls hidden down the page</li>
    </ul>
    <p class="hint">Tap the water for bubbles, and try the oyster on the rocks.</p>
@@ -483,22 +490,32 @@ footer p{color:var(--muted)}
 </header>
 
 <main>
-<section class="band kitchen" id="kitchen" data-reef="lr">
+<section class="band stall" id="stall" data-reef="r">
  <div class="wrap">
-  <div class="head rise">
-   <div><span class="depth" data-depth></span><h2>Straight from our kitchen</h2><p class="lead">Real things we've made together. Tap a photo or clip to see it up close.</p></div>
-   <div class="tabs" id="phTabs" role="group" aria-label="Filter photos">
-    <button data-p="all" aria-pressed="true">Everything</button>
-    <button data-p="Sweet" aria-pressed="false">Sweet</button>
-    <button data-p="Savoury" aria-pressed="false">Savoury</button>
-   </div>
+  <div class="rise">
+   <span class="depth" data-depth></span>
+   <h2>What's on our stall</h2>
+   <p class="lead">Come and say hello at the Home Grown Baker's Harvest. This is what we're bringing.</p>
+   <a class="btn ghost" href="#kitchen">See photos of our food</a>
   </div>
-  <div class="photos rise" id="photos"></div>
+  <div class="box rise">
+   <ul class="slist">
+    <li><b>Flax cinnamon rolls</b></li>
+    <li><b>Four cream cheese spreads</b></li>
+    <li><b>Strawberry tiramisu</b><svg class="egg" viewBox="0 0 20 26" role="img" aria-label="Has egg"><title>Has egg</title><path fill="#f7e8d0" d="M10 1C5.200 1 1.500 9.500 1.500 15.500 1.500 21 5.200 25 10 25s8.500-4 8.500-9.500C18.500 9.500 14.800 1 10 1z"/><path fill="#dcbf98" d="M17.900 12c1.300 7.200-3.200 11.300-8.400 11.300-3 0-5.700-1.500-7.300-4.300C3.300 22.600 6.300 25 10 25c4.800 0 8.500-4 8.500-9.500 0-1.100-.2-2.300-.6-3.500z"/><ellipse cx="7.200" cy="9" rx="1.500" ry="3" transform="rotate(20 7.200 9)" fill="#fffaf0"/></svg></li>
+    <li><b>Tiramisu</b><svg class="egg" viewBox="0 0 20 26" role="img" aria-label="Has egg"><title>Has egg</title><path fill="#f7e8d0" d="M10 1C5.200 1 1.500 9.500 1.500 15.500 1.500 21 5.200 25 10 25s8.500-4 8.500-9.500C18.500 9.500 14.800 1 10 1z"/><path fill="#dcbf98" d="M17.900 12c1.300 7.200-3.200 11.300-8.400 11.300-3 0-5.700-1.500-7.300-4.300C3.300 22.600 6.300 25 10 25c4.800 0 8.500-4 8.500-9.500 0-1.100-.2-2.300-.6-3.500z"/><ellipse cx="7.200" cy="9" rx="1.500" ry="3" transform="rotate(20 7.200 9)" fill="#fffaf0"/></svg></li>
+    <li><b>Chocoberry cake</b></li>
+    <li><b>Cookies</b><svg class="egg" viewBox="0 0 20 26" role="img" aria-label="Has egg"><title>Has egg</title><path fill="#f7e8d0" d="M10 1C5.200 1 1.500 9.500 1.500 15.500 1.500 21 5.200 25 10 25s8.500-4 8.500-9.500C18.500 9.500 14.800 1 10 1z"/><path fill="#dcbf98" d="M17.900 12c1.300 7.200-3.200 11.300-8.400 11.300-3 0-5.700-1.500-7.300-4.300C3.300 22.600 6.300 25 10 25c4.800 0 8.500-4 8.500-9.500 0-1.100-.2-2.300-.6-3.500z"/><ellipse cx="7.200" cy="9" rx="1.500" ry="3" transform="rotate(20 7.200 9)" fill="#fffaf0"/></svg></li>
+    <li><b>Butterscotch nuts</b></li>
+    <li><b>Assortment boxes</b></li>
+    <li><b>Pumpkin hummus salad</b></li>
+    <li><b>Greek salad</b></li>
+   </ul>
+  </div>
  </div>
- <button class="pearl" data-pearl="2" aria-label="A pearl" style="left:3.5%;bottom:84px"></button>
 </section>
 
-<section class="band recipes" id="recipes" data-reef="r">
+<section class="band kitchen" id="kitchen" data-reef="lr">
  <button class="jf" aria-label="A jellyfish. Tap it to make it glow"><span class="jjet"><svg viewBox="0 0 120 230" aria-hidden="true"></svg></span></button>
  <button class="jf s" aria-label="A little jellyfish. Tap it to make it glow"><span class="jjet"><svg viewBox="0 0 120 230" aria-hidden="true"></svg></span></button>
  <button class="jf m" aria-label="A jellyfish. Tap it to make it glow"><span class="jjet"><svg viewBox="0 0 120 230" aria-hidden="true"></svg></span></button>
@@ -506,31 +523,25 @@ footer p{color:var(--muted)}
  <button class="jf s" aria-label="A little jellyfish. Tap it to make it glow"><span class="jjet"><svg viewBox="0 0 120 230" aria-hidden="true"></svg></span></button>
  <div class="wrap">
   <div class="head rise">
-   <div><span class="depth" data-depth></span><h2>Our menu</h2><p class="lead">Ten things we cook again and again.</p></div>
+   <div><span class="depth" data-depth></span><h2>Straight from our kitchen</h2><p class="lead">Everything we make, all in one place. Tap any dish to see it up close.</p></div>
   </div>
-  <div class="rtools rise">
-   <div class="tabs" id="rTabs" role="group" aria-label="Filter dishes">
-    <button data-c="all" aria-pressed="true">All</button>
-    <button data-c="Sweet" aria-pressed="false">Sweet</button>
-    <button data-c="Savoury" aria-pressed="false">Savoury</button>
-   </div>
-  </div>
-  <div id="rgrid" class="rise"></div>
+  <div class="photos rise" id="photos"></div>
  </div>
- <button class="pearl" data-pearl="3" aria-label="A pearl" style="right:2.5%;top:46%"></button>
+ <button class="pearl" data-pearl="2" aria-label="A pearl" style="left:3.5%;bottom:clamp(44px,6vw,84px)"></button>
 </section>
 
 <section class="band story" id="story" data-reef="l">
+ <button class="pearl" data-pearl="3" aria-label="A pearl" style="right:2.5%;top:46%"></button>
  <svg class="critter turtle" style="top:9%" viewBox="0 0 240 160" aria-hidden="true"></svg>
  <div class="wrap">
  <div class="story-top">
   <div class="rise">
    <span class="depth" data-depth></span>
    <h2>Two friends, one very floury kitchen</h2>
-   <p class="lead">Tashi on a roll is where we show off what we make together. One of us rolls the dough, the other tastes the sauce, and somehow there is always flour on the ceiling.</p>
-   <p class="lead">We love the classics, and we love making them our own.</p>
+   <p class="lead">We're Chiba and Tony, and Tashi on a roll is one of our side quests. One of us rolls the dough, the other tastes the sauce, and somehow there is always flour on the ceiling.</p>
+   <p class="lead">We've been cooking for invite-only supper clubs. We love the classics, and we love making them our own.</p>
   </div>
-  <figure class="friends rise"><img src="art/two-friends.png" width="1200" height="651" alt="A drawing of the two of us in chef hats, decorating a strawberry cake together" loading="lazy"></figure>
+  <figure class="friends rise"><img src="art/two-friends.png" width="1200" height="651" alt="A drawing of Chiba and Tony in chef hats, decorating a strawberry cake together" loading="lazy"></figure>
  </div>
   <ol class="steps rise">
    <li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38V12a4 4 0 0 1 4-4h20v30H14a4 4 0 0 0-4 4"/><path d="M10 42a4 4 0 0 1 4-4h20v4Z"/><path d="M18 16h10M18 22h8"/></svg><b>We dream it up</b><span>A craving, a memory, a strange idea at midnight.</span></li>
@@ -732,10 +743,16 @@ footer p{color:var(--muted)}
 
 <footer class="band" data-reef="r" style="padding-block:clamp(72px,8vw,110px) 48px">
  <div class="wrap">
-  <div><div class="logo"><img src="brand/logo.svg" width="38" height="38" alt=""><span>Tashi <em>on a r<img class="ck" src="brand/cookie-o.png" width="278" height="340" alt="" draggable="false"><span class="vh">o</span>ll</em></span></div><p style="margin:.5em 0 0">The pasta, bakes and breads we make together.</p><p style="margin:.3em 0 0;font-size:15px" id="fpearls">Pearls found: 0 of 5</p></div>
-  <nav aria-label="Footer"><a href="#kitchen">Our kitchen</a><a href="#recipes">Menu</a><a href="#story">Our story</a><a href="#builder">Make your own</a><a href="#play">Play</a><a href="#top">Back to the surface</a></nav>
+  <div><div class="logo"><img class="lg" src="brand/logo.png" width="480" height="395" alt="Tashi on a roll"></div><p style="margin:.5em 0 0">The pasta, bakes and breads we make together.</p><p style="margin:.3em 0 0;font-size:15px" id="fpearls">Pearls found: 0 of 5</p></div>
+  <nav aria-label="Footer"><a href="#stall">Our stall</a><a href="#kitchen">Our kitchen</a><a href="#story">Our story</a><a href="#builder">Make your own</a><a href="#play">Play</a><button data-contact aria-haspopup="dialog">Contact us</button><a href="#top">Back to the surface</a></nav>
  </div>
 </footer>
+
+<dialog id="cbox" aria-labelledby="cTitle">
+ <div class="chead"><h3 id="cTitle">Contact us</h3><button id="cClose">Close</button></div>
+ <p>Tap a number to call.</p>
+ <ul id="cList"></ul>
+</dialog>
 
 <dialog id="lb" aria-labelledby="lbTitle">
  <div class="media" id="lbMedia"></div>
@@ -748,21 +765,6 @@ footer p{color:var(--muted)}
 
 <div id="toast" role="status"></div>
 
-<script>
-const RECIPES=[
- {"id":"greek-pasta-salad","name":"Greek pasta salad","cat":"Savoury","blurb":"Short pasta with crisp cucumber, sweet tomatoes, olives and feta in a zesty lemon and oregano dressing."},
- {"id":"chocolate-nuts-cookie","name":"Chocolate nuts cookie","cat":"Sweet","blurb":"Chewy, golden cookies packed with dark chocolate chunks and plenty of toasted hazelnuts and mixed nuts."},
- {"id":"strawberry-tiramisu","name":"Strawberry tiramisu","cat":"Sweet","blurb":"Strawberry-soaked sponge fingers layered with vanilla mascarpone cream and fresh berries, chilled until set."},
- {"id":"chocolate-strawberry-shortcake","name":"Chocolate strawberry shortcake","cat":"Sweet","blurb":"Soft chocolate sponge layered with vanilla whipped cream and plenty of fresh, juicy strawberries."},
- {"id":"focaccia","name":"Focaccia","cat":"Savoury","blurb":"Airy, golden olive-oil focaccia, dimpled and topped with rosemary, flaky salt and optional jalapeño."},
- {"id":"open-toasts","name":"Open toasts","cat":"Savoury","blurb":"Thick golden toast spread with our garlic and herb whipped cream cheese dip, topped with red pepper, basil, toasted hazelnuts and honey."},
- {"id":"butterscotch-nuts","name":"Butterscotch nuts","cat":"Sweet","blurb":"Crunchy mixed nuts in a glossy butter and brown sugar butterscotch, finished with a pinch of salt."},
- {"id":"cinnamon-rolls","name":"Cinnamon rolls","cat":"Sweet","blurb":"Soft, pillowy rolls swirled with buttery cinnamon sugar and spread with a tangy cream cheese glaze."},
- {"id":"sandwiches","name":"Sandwiches","cat":"Savoury","blurb":"Crisp pressed sandwiches filled with pesto, sweet roasted vegetables and melting mozzarella."},
- {"id":"pumpkin-hummus-salad","name":"Pumpkin hummus salad","cat":"Savoury","blurb":"Silky hummus topped with crispy chickpeas, golden garlic and sesame, with charred pumpkin wedges and a fresh orange and frilly lettuce salad."}
-];
-
-</script>
 <script>
 {
 document.documentElement.classList.add('js');
@@ -895,15 +897,15 @@ bands.forEach((sec,i)=>{
 const JC=['#eaf4ff','#62e6c8','#ff9ecf','#ffd36e','#b9a4ff'],bellD='M8 62C8 22 36 4 60 4S112 22 112 62C102 67 94 60 86 65C78 69 70 62 60 66C50 62 42 69 34 65C26 60 18 67 8 62Z';
 $('#jellyG').insertAdjacentHTML('afterend',JC.map((c,i)=>`<radialGradient id="jh${i}" r=".5"><stop offset="0" stop-color="${c}" stop-opacity=".7"/><stop offset=".55" stop-color="${c}" stop-opacity=".26"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient><radialGradient id="jt${i}" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="${c}" stop-opacity=".8"/><stop offset="1" stop-color="${c}" stop-opacity=".1"/></radialGradient>`).join(''));
 const jellySvg=`<g class="halo">${JC.map((c,i)=>`<ellipse class="gc g${i}" cx="60" cy="46" rx="66" ry="62" fill="url(#jh${i})"/>`).join('')}</g><g class="bell"><path d="${bellD}" fill="url(#jellyG)" stroke="#e8f0ff" stroke-opacity=".35"/>${[1,2,3,4].map(i=>`<path class="gc g${i}" d="${bellD}" fill="url(#jt${i})"/>`).join('')}<g fill="none" stroke="#f0d6ee" stroke-opacity=".55" stroke-width="2.2"><path d="M44 34a7 7 0 1 1 10 6"/><path d="M66 30a7 7 0 1 1 6 10"/><path d="M48 50a7 7 0 1 1 8-6"/><path d="M70 48a7 7 0 1 1-4-8"/></g></g><g class="tents" fill="none" stroke-linecap="round"><g stroke="#e6ecff" stroke-opacity=".3" stroke-width="1.2">${'<path/>'.repeat(4)}</g><g stroke="#f3dcef" stroke-opacity=".42" stroke-width="5">${'<path/>'.repeat(3)}</g></g><ellipse class="hit" cx="60" cy="48" rx="62" ry="60" fill="transparent"/>`;
-/* jellyfish: they swim freely around the menu. Each squeeze of the bell pushes one along,
+/* jellyfish: they swim freely around the kitchen photos. Each squeeze of the bell pushes one along,
    and its tentacles ripple and trail behind. Tap one and it jets off, glowing a new colour;
    get them all glowing the same colour and they dance. */
 {
- const sec=$('#recipes'),tabs=$('#rTabs');
+ const sec=$('#kitchen');
  const J=$$('.jf').map((el,n)=>{el.querySelector('svg').innerHTML=jellySvg;return{el,n,jet:el.querySelector('.jjet'),bell:el.querySelector('.bell'),halo:el.querySelector('.halo'),hit:el.querySelector('.hit'),paths:[...el.querySelectorAll('.tents path')],x:0,y:0,vx:0,vy:0,a:(Math.random()-.5)*20,P:2500+Math.random()*1300,p:Math.random(),ph:Math.random()*6.3,rest:0,bias:(Math.random()*2-1)*45,bt:2,ty:0,trail:0,str:1,w:90,h:172,k:1,idx:-1}}),N=J.length;
  if(sec&&N){
   const TENT=[[14,150,0],[30,152,0],[90,152,0],[106,150,0],[50,100,1],[60,122,1],[70,100,1]];
-  const spots=[[.84,.02],[.6,.08],[.04,.3],[.86,.52],[.38,.76]],TOP=110; /* bells stay this far below the top edge of the menu */
+  const spots=[[.84,.02],[.6,.08],[.04,.3],[.86,.52],[.38,.76]],TOP=110; /* bells stay this far below the top edge of the section */
   const facts=['Jellyfish have no brain, no heart and no bones.','Jellyfish are about 95 percent water.','Jellyfish were drifting through the sea long before the dinosaurs.','A group of jellyfish is called a smack.','Many deep-sea jellies make their own light.','Jellyfish swim by squeezing their bell, like a little pump.'];
   /* the bell over one pulse: a quick squeeze, then a slow relax with a little overshoot */
   const shape=p=>{if(p<.24){const e=Math.sin(p/.24*Math.PI/2);return[1-.12*e,1+.08*e,e]}const u=(p-.24)/.76,e=1-Math.pow(1-u,3),o=Math.sin(u*Math.PI)*.05;return[.88+.12*e+o,1.08-.08*e-o*.6,1-e]};
@@ -933,7 +935,6 @@ const jellySvg=`<g class="halo">${JC.map((c,i)=>`<ellipse class="gc g${i}" cx="6
    raf=0;if(!run)return;place();
    const f=Math.min(3,(now-(last||now-16.7))/16.7);last=now;
    const sr=sec.getBoundingClientRect(),W=sr.width,H=sr.height;
-   let tb=null;if(tabs){const r=tabs.getBoundingClientRect();tb=[r.left-sr.left-28,r.top-sr.top-28,r.right-sr.left+28,r.bottom-sr.top+28]}
    for(const j of J){
     const cx=j.x+j.w/2,cy=j.y+j.h*.17;
     j.p+=f*16.7/j.P;
@@ -947,8 +948,6 @@ const jellySvg=`<g class="halo">${JC.map((c,i)=>`<ellipse class="gc g${i}" cx="6
     const ra=j.a*Math.PI/180,hx=Math.sin(ra),hy=-Math.cos(ra);
     if(!j.rest&&j.p<.24){const th=Math.sin(j.p/.24*Math.PI)*.07*j.k*f;j.vx+=hx*th;j.vy+=hy*th}
     j.vy+=(j.rest?.008:.004)*f;if(cy<TOP)j.vy+=.03*f*(1-Math.max(0,cy)/TOP);
-    /* keep clear of the filter buttons so they stay easy to tap */
-    if(tb&&cx>tb[0]&&cx<tb[2]&&cy>tb[1]&&cy<tb[3]){const g=.07*f,e=[cx-tb[0],tb[2]-cx,cy-tb[1],tb[3]-cy],q=e.indexOf(Math.min(...e));if(q===0)j.vx-=g;else if(q===1)j.vx+=g;else if(q===2)j.vy-=g;else j.vy+=g}
     if(pon){const dx=cx+sr.left-px,dy=cy+sr.top-py,d=Math.hypot(dx,dy);if(d>1&&d<170){const o=.02*Math.sin(Math.PI*Math.min(1,(170-d)/170*1.3))*f/d;j.vx+=dx*o;j.vy+=dy*o}}
     const dr=Math.pow(.976,f);j.vx*=dr;j.vy*=dr;j.x+=j.vx*f;j.y+=j.vy*f;
     const x0=-j.w*.25,x1=W-j.w*.75,y0=8,y1=Math.max(y0,H-j.h-30);
@@ -990,7 +989,7 @@ $$('.manta').forEach(s=>s.innerHTML=`<g opacity=".72"><g class="wings"><path d="
 /* ---------- pearl hunt ---------- */
 const pearlSvg='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="14" fill="#000" opacity=".25"/><circle cx="20" cy="19" r="14" fill="url(#pg)"/><ellipse cx="15" cy="13" rx="5" ry="3.4" fill="#fff" opacity=".95"/></svg>';
 $$('.pearl').forEach(b=>b.innerHTML=pearlSvg);
-const pName={1:'the oyster on the rocks at the top',2:'the kitchen photos',3:'our menu',4:'the whipped cheese plate',5:'the games near the bottom'};
+const pName={1:'the oyster on the rocks at the top',2:'the kitchen photos',3:'our story',4:'the whipped cheese plate',5:'the games near the bottom'};
 const got=new Set();
 try{(JSON.parse(localStorage.getItem('nb-pearls')||'[]')||[]).forEach(n=>{if(pName[n])got.add(String(n))})}catch(e){}
 const savePearls=()=>{try{localStorage.setItem('nb-pearls',JSON.stringify([...got]))}catch(e){}};
@@ -1106,65 +1105,34 @@ addEventListener('load',()=>{docSpan=Math.max(1,document.documentElement.scrollH
 /* reveal on scroll */
 if(!calm&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('.rise').forEach(el=>io.observe(el))}else $$('.rise').forEach(el=>el.classList.add('in'));
 
-/* ---------- menu ---------- */
-const recipes=typeof RECIPES!=='undefined'?RECIPES:[];
-const recPhoto={'Chocolate nuts cookie':'nut-cookies.jpg','Pumpkin hummus salad':'hummus-plate.jpg','Chocolate strawberry shortcake':'strawberry-shortcake.jpg','Open toasts':'cheese-toast.jpg','Focaccia':'focaccia.jpg','Cinnamon rolls':'cinnamon-rolls.jpg','Greek pasta salad':'feta-salad.jpg'};const ico={
- bowl:'<path d="M8 30h48c0 13-10 22-24 22S8 43 8 30Z"/><path d="M16 30c2-6 6-9 10-8M27 30c1-7 5-10 9-9M38 30c2-5 6-8 10-6"/><circle cx="22" cy="24" r="2.4"/><circle cx="42" cy="23" r="2.4"/><path d="M24 52h16"/>',
- cookie:'<path d="M50 20a22 22 0 1 1-12-8 6 6 0 0 0 6 6 6 6 0 0 0 6 2Z"/><path d="M24 26l3 2M36 34l2 3M24 40l3 1M40 44l1 3M30 46l2 1"/>',
- glass:'<path d="M12 20h40l-4 32H16Z"/><path d="M13.4 30h37.2M14.6 40h34.8"/><path d="M27 14c0-4 3-6 5-6s5 2 5 6c0 3-3 5-5 6-2-1-5-3-5-6Z"/>',
- wonton:'<path d="M8 42c6-14 16-20 24-20s18 6 24 20c-8 5-15 7-24 7S16 47 8 42Z"/><path d="M22 27c3 6 6 10 10 12M42 27c-3 6-6 10-10 12M32 22v17"/>',
- cake:'<rect x="10" y="24" width="44" height="11" rx="2"/><rect x="11" y="39" width="42" height="12" rx="2"/><path d="M10 35c5 3 9 1 13 3s9 1 13 3 10-1 18-3"/><circle cx="19" cy="19" r="3"/><circle cx="32" cy="18" r="3"/><circle cx="45" cy="19" r="3"/>',
- focaccia:'<rect x="8" y="16" width="48" height="32" rx="7"/><circle cx="18" cy="26" r="1.5"/><circle cx="28" cy="34" r="1.5"/><circle cx="17" cy="39" r="1.5"/><circle cx="46" cy="38" r="1.5"/><path d="M34 22l10 10M37 21l-1 4M41 24l-1 4M45 28l-1 4M38 27l-4 1M42 31l-4 1"/>',
- toast:'<path d="M14 50V24c0-8 6-12 18-12s18 4 18 12v26Z"/><path d="M20 30c4-3 8 2 12-1s8 2 12-1"/><path d="M22 38l6 2M35 37l5-2M27 44l6-1"/>',
- nuts:'<path d="M24 20c-9 0-14 8-12 17 2 7 8 11 14 10 7-1 11-8 10-16-1-7-5-11-12-11Z"/><path d="M13 26c5-3 13-4 21 0"/><path d="M44 26c-6 0-10 6-9 12s6 9 11 8 8-6 7-12-4-8-9-8Z"/><path d="M36 30c3-2 10-2 16 0"/><path d="M8 54c8-3 14 3 22 0s14-3 26 0"/>',
- roll:'<circle cx="32" cy="32" r="22"/><path d="M32 32c0-3 4-3 4 0s-3 6-7 6-7-5-7-9 5-10 11-10 12 6 12 12-6 14-14 14"/>',
- sandwich:'<path d="M8 40L32 14l24 26Z"/><path d="M11 36c6-2 9 2 15 0s9 2 14 0 9 2 13 0"/><path d="M8 40h48v7H8z"/>'
-};
-const icoFor=n=>{n=n.toLowerCase();const k=/cookie/.test(n)?'cookie':/pasta|salad/.test(n)?'bowl':/tiramisu/.test(n)?'glass':/wonton/.test(n)?'wonton':/cake/.test(n)?'cake':/focaccia/.test(n)?'focaccia':/toast/.test(n)?'toast':/nut/.test(n)?'nuts':/cinnamon|roll/.test(n)?'roll':'sandwich';return `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico[k]}</svg>`};
-const picFor=(r,lazy)=>recPhoto[r.name]?`<img src="photos/${recPhoto[r.name]}" alt="${esc(r.name)}, made in our kitchen"${lazy?' loading="lazy"':''}>`:icoFor(r.name);
-$('#sRec').textContent=recipes.length;
-let rc='all';
-const renderRecipes=()=>{
- const list=recipes.filter(r=>rc==='all'||r.cat===rc);
- $('#rgrid').innerHTML=list.map(r=>{const i=recipes.indexOf(r);return `<article class="rcard" id="dish-${esc(r.id)}"><div class="rtop">${picFor(r,true)}<span class="rnum">${String(i+1).padStart(2,'0')}</span></div><div class="rbody"><h3>${esc(r.name)}</h3><p>${esc(r.blurb)}</p></div></article>`}).join('');
-};
-$$('#rTabs button').forEach(b=>b.addEventListener('click',()=>{rc=b.dataset.c;$$('#rTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderRecipes()}));
-const showDish=name=>{
- const r=recipes.find(x=>x.name===name);if(!r)return;
- if(rc!=='all'){const all=$('#rTabs button[data-c="all"]');if(all)all.click()}
- const el=document.getElementById('dish-'+r.id);if(!el)return;
- el.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
- el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800);
-};
 /* ---------- kitchen photos and clips ---------- */
 const photos=[
- {f:'cheese-board.jpg',w:1200,h:800,k:'Savoury',big:1,t:'Whipped cheese board',d:'Four whipped rounds, topped with tomato and basil, jalapeño and crispy onion, pomegranate and mint, and chilli flakes with honey. Served with jalapeño rosemary focaccia, tortilla chips and cucumber.'},
- {v:'cake-graded.mp4',k:'Sweet',tall:1,t:'Moss cake',d:'A round cake piped with a green buttercream spiral, pink lines, tiny yellow flowers and a purple shell border.'},
- {f:'focaccia.jpg',w:1200,h:800,k:'Savoury',t:'Jalapeño focaccia',d:'Golden, dimpled focaccia topped with jalapeño slices and sprigs of rosemary.'},
- {f:'cinnamon-rolls.jpg',w:1200,h:800,k:'Sweet',t:'Cinnamon rolls',d:'Big, soft cinnamon rolls cooling on the rack, under a glossy glaze swirled with cream cheese icing.'},
- {v:'dip-slow.mp4',k:'Savoury',sq:1,t:'Garlic and herb whipped cheese',d:'Cream cheese whipped with dried parsley, then garlic cloves in olive oil folded through.'},
- {f:'nut-cookies.jpg',w:960,h:820,k:'Sweet',t:'Chocolate nut cookies',d:'Thick cookies with pools of dark chocolate and chopped nuts, fresh off the tray.'},
- {f:'cheese-toast.jpg',w:1200,h:984,k:'Savoury',t:'Open toast with cream cheese dip',d:'A thick slice of bread spread with our garlic and herb cream cheese dip, red pepper, basil, toasted hazelnuts and a drizzle of honey.'},
- {f:'strawberry-shortcake.jpg',w:1200,h:850,k:'Sweet',t:'Chocolate strawberry shortcake',d:'Two chocolate sponge layers with soft whipped cream and rows of sliced strawberries.'},
- {f:'choc-walnut-bake.jpg',w:1200,h:800,k:'Sweet',t:'Chocolate walnut tray bake',d:'A soft tray bake topped with melted dark chocolate and toasted walnuts.'},
- {f:'whipped-honey.jpg',w:1200,h:800,k:'Savoury',t:'Honey-drizzled whipped cheese',d:'Smooth whipped cheese with ribbons of honey and toasted, spiced crumbs.'},
- {f:'berry-chocolate.jpg',w:1200,h:712,k:'Sweet',t:'Chocolate berry bake',d:'A chocolate bake under a glossy chocolate layer, piled with strawberries, blueberries and mulberries.'},
- {f:'feta-salad.jpg',w:1200,h:800,k:'Savoury',t:'Greek pasta salad',d:'Our Greek pasta salad with red and yellow cherry tomatoes, cucumber, red pepper, red onion and basil, crumbled feta and a sprinkle of herbs.'},
- {f:'strawberry-cup.jpg',w:800,h:650,k:'Sweet',t:'Strawberry cream cup',d:'Soft pink cream with sliced fresh strawberries.'},
- {f:'hummus-plate.jpg',w:960,h:900,k:'Savoury',t:'Pumpkin hummus salad',d:'Smooth hummus with crispy chickpeas and toasted seeds, roasted pumpkin wedges and a lettuce and orange salad.'},
- {f:'choc-chunk-cookies.jpg',w:900,h:1200,k:'Sweet',t:'Chocolate chunk cookies',d:'Thick, domed cookies loaded with chunks of dark chocolate.'},
- {f:'beetroot-hummus.jpg',w:900,h:1600,k:'Savoury',pos:'50% 33%',t:'Beetroot hummus',d:'Bright beetroot hummus swirled across the plate, finished with za\'atar oil, sesame and crispy golden garlic.'},
- {f:'our-table.jpg',w:1200,h:800,k:'Savoury',t:'Our table',d:'A night of cooking together: the whipped cheese board, jalapeño focaccia, Greek pasta salad and chocolate-coated pecans.'}
+ {f:'cheese-board.jpg',w:1200,h:800,big:1,t:'Whipped cheese board',d:'Four whipped rounds, topped with tomato and basil, jalapeño and crispy onion, pomegranate and mint, and chilli flakes with honey. Served with jalapeño rosemary focaccia, tortilla chips and cucumber.'},
+ {v:'cake-graded.mp4',tall:1,t:'Moss cake',d:'A round cake piped with a green buttercream spiral, pink lines, tiny yellow flowers and a purple shell border.'},
+ {f:'focaccia.jpg',w:1200,h:800,wd:1,t:'Jalapeño focaccia',d:'Golden, dimpled focaccia topped with jalapeño slices and sprigs of rosemary.'},
+ {f:'cinnamon-rolls.jpg',w:1200,h:800,wd:1,t:'Flax cinnamon rolls',d:'Big, soft cinnamon rolls cooling on the rack, under a glossy glaze swirled with cream cheese icing.'},
+ {v:'dip-tall.mp4',tall:1,t:'Garlic and herb whipped cheese',d:'Cream cheese whipped with dried parsley, then garlic cloves in olive oil folded through.'},
+ {f:'choc-walnut-bake.jpg',w:1200,h:800,wd:1,t:'Chocolate walnut tray bake',d:'A soft tray bake topped with melted dark chocolate and toasted walnuts.'},
+ {f:'whipped-honey.jpg',w:1200,h:800,wd:1,t:'Honey-drizzled whipped cheese',d:'Smooth whipped cheese with ribbons of honey and toasted, spiced crumbs.'},
+ {f:'nut-cookies.jpg',w:960,h:820,t:'Chocolate nut cookies',d:'Thick cookies with pools of dark chocolate and chopped nuts, fresh off the tray.'},
+ {f:'cheese-toast.jpg',w:1200,h:984,t:'Open toast with cream cheese dip',d:'A thick slice of bread spread with our garlic and herb cream cheese dip, red pepper, basil, toasted hazelnuts and a drizzle of honey.'},
+ {f:'strawberry-shortcake.jpg',w:1200,h:850,t:'Chocolate strawberry shortcake',d:'Two chocolate sponge layers with soft whipped cream and rows of sliced strawberries.'},
+ {f:'berry-chocolate.jpg',w:1200,h:712,t:'Chocolate berry bake',d:'A chocolate bake under a glossy chocolate layer, piled with strawberries, blueberries and mulberries.'},
+ {f:'feta-salad.jpg',w:1200,h:800,t:'Greek pasta salad',d:'Our Greek pasta salad with red and yellow cherry tomatoes, cucumber, red pepper, red onion and basil, crumbled feta and a sprinkle of herbs.'},
+ {f:'strawberry-cup.jpg',w:800,h:650,t:'Strawberry cream cup',d:'Soft pink cream with sliced fresh strawberries.'},
+ {f:'hummus-plate.jpg',w:960,h:900,t:'Pumpkin hummus salad',d:'Smooth hummus with crispy chickpeas and toasted seeds, roasted pumpkin wedges and a lettuce and orange salad.'},
+ {f:'choc-chunk-cookies.jpg',w:900,h:1200,tall:1,t:'Chocolate chunk cookies',d:'Thick, domed cookies loaded with chunks of dark chocolate.'},
+ {f:'beetroot-hummus.jpg',w:900,h:1600,tall:1,pos:'50% 33%',t:'Beetroot hummus',d:'Bright beetroot hummus swirled across the plate, finished with za\'atar oil, sesame and crispy golden garlic.'},
+ {f:'our-table.jpg',w:1200,h:800,end:1,t:'Our table',d:'A night of cooking together: the whipped cheese board, jalapeño focaccia, Greek pasta salad and chocolate-coated pecans.'}
 ];
-$('#sPhotos').textContent=photos.length;
+$('#sPhotos').textContent=photos.length;$('#sRec').textContent=photos.filter(p=>!p.end).length;
 const playSvg='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4Z" fill="currentColor"/></svg>';
-let pf='all',shown=[],pcur=0;
+let shown=photos,pcur=0;
 const vio='IntersectionObserver' in window&&!calm?new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}),{threshold:.35}):null;
 const renderPhotos=()=>{
- shown=photos.filter(p=>pf==='all'||p.k===pf);
- $('#photos').innerHTML=shown.map((p,i)=>{const cls=pf==='all'?(p.big?' big':p.tall?' tall':p.sq?' sq':''):(p.v?(p.sq?' sq':' tall'):'');
+ $('#photos').innerHTML=shown.map((p,i)=>{const cls=p.big?' big':p.tall?' tall':p.wd?' wd':'';
   const media=p.v?`<video src="videos/${p.v}#t=0.1" muted loop playsinline${calm?'':' autoplay'} preload="metadata" aria-hidden="true"></video><span class="clip">${playSvg}Clip</span>`:`<img src="photos/${esc(p.f)}" width="${p.w}" height="${p.h}" alt="${esc(p.t)}"${p.pos?` style="object-position:${p.pos}"`:''}${i>2?' loading="lazy"':''}>`;
-  return `<button class="ph${cls}" data-i="${i}" aria-label="${esc(p.t)}${p.v?', video clip':''}">${media}<span class="cap"><b>${esc(p.t)}</b><span>${p.k}</span></span></button>`}).join('');
+  return `<button class="ph${cls}" data-i="${i}" aria-label="${esc(p.t)}${p.v?', video clip':''}">${media}<span class="cap"><b>${esc(p.t)}</b></span></button>`}).join('');
  if(vio)$$('#photos video').forEach(v=>vio.observe(v));
 };
 const lb=$('#lb');
@@ -1179,7 +1147,26 @@ $('#lbClose').addEventListener('click',closeLb);
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 lb.addEventListener('close',()=>{if(!lb.open)$('#lbMedia').innerHTML=''});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showItem(pcur-1);if(e.key==='ArrowRight')showItem(pcur+1)});
-$$('#phTabs button').forEach(b=>b.addEventListener('click',()=>{pf=b.dataset.p;$$('#phTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPhotos()}));
+/* scroll to one dish and point it out */
+const showDish=t=>{const el=$$('#photos .ph')[photos.findIndex(p=>p.t===t)];if(!el)return;el.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2400)};
+
+/* ---------- contact ---------- */
+{
+ const cb=$('#cbox'),phone='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+ /* the numbers are only written into the page once the box is opened */
+ const lines=[['82473','85368'],['79952','17933']];
+ const fill=()=>{$('#cList').innerHTML=lines.map(n=>`<li><a href="tel:+91${n.join('')}" aria-label="Call +91 ${n.join(' ')}">${phone}+91 ${n.join(' ')}</a><button data-copy="+91${n.join('')}" aria-label="Copy +91 ${n.join(' ')}" aria-live="polite">Copy</button></li>`).join('')};
+ const shut=()=>{if(cb.close)cb.close();else cb.removeAttribute('open');$('#cList').innerHTML=''};
+ $$('[data-contact]').forEach(b=>b.addEventListener('click',()=>{fill();if(cb.showModal){try{cb.showModal()}catch(e){cb.setAttribute('open','')}}else cb.setAttribute('open','')}));
+ $('#cClose').addEventListener('click',shut);
+ cb.addEventListener('click',e=>{if(e.target===cb){const r=cb.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)shut()}});
+ cb.addEventListener('close',()=>{if(!cb.open)$('#cList').innerHTML=''});
+ $('#cList').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-copy]');if(!b)return;const n=b.dataset.copy;let ok=false;
+  try{await navigator.clipboard.writeText(n);ok=true}catch(x){const t=document.createElement('textarea');t.value=n;t.style.cssText='position:fixed;opacity:0';cb.append(t);t.select();try{ok=document.execCommand('copy')}catch(y){}t.remove();b.focus()}
+  b.textContent=ok?'Copied':'Not copied';setTimeout(()=>{b.textContent='Copy'},1800);
+ });
+}
 
 /* ---------- knead ---------- */
 const NEED=20;let kn=0;
@@ -1202,22 +1189,22 @@ const qs=[
  {q:'Pick a sea creature',o:[['A curious octopus','A'],['A quick silver fish','B'],['A calm old turtle','C']]},
  {q:'In the kitchen you are the one who…',o:[['Tastes the dressing. Again.','A'],['Licks the spoon','B'],['Is patient enough to wait for the rise','C']]}
 ];
-const res={A:{n:'Greek pasta salad',t:'Bright, easy-going and the first bowl to empty at any picnic.'},B:{n:'Cinnamon rolls',t:'Warm, a little bit sticky and very hard to resist.'},C:{n:'Focaccia',t:'Patient, generous and worth every minute of the rise.'}};
+const res={A:{n:'Greek pasta salad',t:'Bright, easy-going and the first bowl to empty at any picnic.'},B:{n:'Flax cinnamon rolls',t:'Warm, a little bit sticky and very hard to resist.'},C:{n:'Jalapeño focaccia',t:'Patient, generous and worth every minute of the rise.'}};
 let qi=0,score={};
 const renderQ=()=>{
  const body=$('#qbody');
  if(qi<qs.length){const q=qs[qi];
   body.innerHTML=`<div class="dots">${qs.map((_,i)=>`<i class="${i<=qi?'on':''}"></i>`).join('')}</div><h3 style="margin-top:16px">${q.q}</h3><div class="qopts">${q.o.map(([t,c])=>`<button data-c="${c}">${t}</button>`).join('')}</div>`;
  }else{
-  const top=Object.keys(score).sort((a,b)=>score[b]-score[a])[0],r=res[top],rec=recipes.find(x=>x.name===r.n);
-  body.innerHTML=`<div class="qres"><div class="rtop">${rec?picFor(rec,false):''}</div><div><h3>You're ${/^[aeiou]/i.test(r.n)?'an':'a'} ${esc(r.n.toLowerCase())}</h3><p style="margin:0;color:var(--muted)">${r.t}</p></div></div><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="go" id="qfind">Find it on our menu</button><button class="ghost" id="qre">Try again</button></div>`;
+  const top=Object.keys(score).sort((a,b)=>score[b]-score[a])[0],r=res[top],rec=photos.find(x=>x.t===r.n);
+  body.innerHTML=`<div class="qres">${rec?`<img src="photos/${rec.f}" alt="${esc(r.n)}">`:''}<div><h3>You're ${/^[aeiou]/i.test(r.n)?'an':'a'} ${esc(r.n.toLowerCase())}</h3><p style="margin:0;color:var(--muted)">${r.t}</p></div></div><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="go" id="qfind">See it in our kitchen</button><button class="ghost" id="qre">Try again</button></div>`;
   $('#qfind').addEventListener('click',()=>showDish(r.n));
   $('#qre').addEventListener('click',()=>{qi=0;score={};renderQ()});
  }
 };
 $('#qbody').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;score[b.dataset.c]=(score[b.dataset.c]||0)+1;qi++;renderQ()});
 
-renderPhotos();renderRecipes();renderQ();
+renderPhotos();renderQ();
 }
 </script>
 <script>
